@@ -1,18 +1,21 @@
 <template>
-	<div class="feedback-button-container">
-		<button
-			@click="handleFeedback"
-			class="feedback-button"
-			:class="{ 'feedback-button--expanded': isHovered }"
-			@mouseenter="isHovered = true"
-			@mouseleave="isHovered = false"
-		>
-			<svg aria-hidden="true" class="feedback-icon">
-				<use xlink:href="#icon-message" />
-			</svg>
-			<span class="feedback-text">反馈</span>
-		</button>
-	</div>
+  <div class="feedback-button-container">
+    <button
+      class="feedback-button"
+      :class="{ 'feedback-button--expanded': isHovered }"
+      @click="handleFeedback"
+      @mouseenter="isHovered = true"
+      @mouseleave="isHovered = false"
+    >
+      <svg
+        aria-hidden="true"
+        class="feedback-icon"
+      >
+        <use xlink:href="#icon-message" />
+      </svg>
+      <span class="feedback-text">反馈</span>
+    </button>
+  </div>
 </template>
 
 <script setup>
@@ -21,7 +24,7 @@ import { ref } from 'vue'
 const isHovered = ref(false)
 
 const handleFeedback = () => {
-	window.open('https://txc.qq.com/products/771442', '_blank')
+  window.open('https://txc.qq.com/products/771442', '_blank')
 }
 </script>
 

@@ -1,11 +1,11 @@
 <template>
-	<div>
-		<HomeHero />
-		<HomeServices />
-		<HomeFeatures />
-		<HomeSteps />
-		<HomeCTA />
-	</div>
+  <div>
+    <HomeHero />
+    <HomeServices />
+    <HomeFeatures />
+    <HomeSteps />
+    <HomeCTA />
+  </div>
 </template>
 
 <script setup>

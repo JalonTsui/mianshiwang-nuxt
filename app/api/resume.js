@@ -4,7 +4,7 @@
  * @returns
  */
 export const getResumeListAPI = ($api) => {
-	return $api(`/resume/getInterviewResumeList`)
+  return $api(`/resume/getInterviewResumeList`)
 }
 
 /**
@@ -16,10 +16,10 @@ export const getResumeListAPI = ($api) => {
 }
  */
 export const uploadResumeAPI = ($api, body) => {
-	return $api(`/resume/uploadResume`, {
-		method: 'POST',
-		body
-	})
+  return $api(`/resume/uploadResume`, {
+    method: 'POST',
+    body,
+  })
 }
 
 /**
@@ -28,12 +28,12 @@ export const uploadResumeAPI = ($api, body) => {
  * @returns
  */
 export const deleteResumeAPI = ($api, resumeId) => {
-	return $api(`/resume/deleteResume`, {
-		method: 'POST',
-		body: {
-			resumeId
-		}
-	})
+  return $api(`/resume/deleteResume`, {
+    method: 'POST',
+    body: {
+      resumeId,
+    },
+  })
 }
 
 /**
@@ -43,11 +43,11 @@ export const deleteResumeAPI = ($api, resumeId) => {
  * @returns
  */
 export const updateResumeNameAPI = ($api, { resumeId, resumeName }) => {
-	return $api(`/resume/updateResumeName`, {
-		method: 'POST',
-		body: {
-			resumeId,
-			resumeName
-		}
-	})
+  return $api(`/resume/updateResumeName`, {
+    method: 'POST',
+    body: {
+      resumeId,
+      resumeName,
+    },
+  })
 }

@@ -3,9 +3,9 @@
  * @returns {Promise}
  */
 export const generateWechatQRCodeAPI = ($api) => {
-	return $api('/wechat/qrcode', {
-		method: 'post'
-	})
+  return $api('/wechat/qrcode', {
+    method: 'post',
+  })
 }
 
 /**
@@ -14,14 +14,14 @@ export const generateWechatQRCodeAPI = ($api) => {
  * @returns {Promise}
  */
 export const checkWechatQRCodeStatusAPI = ($api, qrCodeId) => {
-	return $api(`/wechat/check-qr-status?id=${qrCodeId}`, {
-		method: 'GET'
-	})
+  return $api(`/wechat/check-qr-status?id=${qrCodeId}`, {
+    method: 'GET',
+  })
 }
 
 /**
  * 本地测试登录接口
  */
 export const testLogin = ($api) => {
-	return $api('/wechat/test-login')
+  return $api('/wechat/test-login')
 }

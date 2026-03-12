@@ -1,20 +1,18 @@
 <template>
-	<div class="space-y-8">
-		<div class="space-y-3">
-			<h1 class="text-white text-3xl md:text-4xl font-semibold">
-				欢迎回来！<br />
-				继续你的全链路 AI 面试训练
-			</h1>
-			<p class="text-sm md:text-base text-white/80 max-w-xl">
-				面试汪提供<span class="font-semibold">面试押题</span>、<span
-					class="font-semibold"
-					>专项面试模拟</span
-				>、<span class="font-semibold">行测+HR面试</span
-				>三大核心服务。登录后同步历史记录，获取针对性题库与实战训练，全方位提升面试竞争力。
-			</p>
-		</div>
+  <div class="space-y-8">
+    <div class="space-y-3">
+      <h1 class="text-white text-3xl md:text-4xl font-semibold">
+        欢迎回来！<br>
+        继续你的全链路 AI 面试训练
+      </h1>
+      <p class="text-sm md:text-base text-white/80 max-w-xl">
+        面试汪提供<span class="font-semibold">面试押题</span>、<span
+          class="font-semibold"
+        >专项面试模拟</span>、<span class="font-semibold">行测+HR面试</span>三大核心服务。登录后同步历史记录，获取针对性题库与实战训练，全方位提升面试竞争力。
+      </p>
+    </div>
 
-		<!-- <ul class="grid gap-4 sm:grid-cols-2 text-sm text-white/80">
+    <!-- <ul class="grid gap-4 sm:grid-cols-2 text-sm text-white/80">
 			<li class="flex items-start gap-3">
 				<div
 					class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white"
@@ -60,7 +58,7 @@
 				</div>
 			</li>
 		</ul> -->
-	</div>
+  </div>
 </template>
 
 <script setup></script>

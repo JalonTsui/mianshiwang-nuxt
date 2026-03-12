@@ -1,66 +1,69 @@
 <template>
-	<section class="h-screen relative overflow-hidden py-16 sm:py-20">
-		<!-- 以下为纯 UI 美化部分 -->
-		<div
-			class="pointer-events-none absolute inset-0 bg-gradient-to-br from-neutral-900 via-neutral-900 to-neutral-800"
-		></div>
-		<div class="absolute inset-0 pointer-events-none">
-			<div class="sci-fi-layer">
-				<span class="orb orb-1"></span>
-				<span class="orb orb-2"></span>
-				<span class="orb orb-3"></span>
+  <section class="h-screen relative overflow-hidden py-16 sm:py-20">
+    <!-- 以下为纯 UI 美化部分 -->
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-br from-neutral-900 via-neutral-900 to-neutral-800"
+    />
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="sci-fi-layer">
+        <span class="orb orb-1" />
+        <span class="orb orb-2" />
+        <span class="orb orb-3" />
 
-				<span class="beam beam-1"></span>
-				<span class="beam beam-2"></span>
+        <span class="beam beam-1" />
+        <span class="beam beam-2" />
 
-				<span class="bubble bubble-1"></span>
-				<span class="bubble bubble-2"></span>
-				<span class="bubble bubble-3"></span>
-				<span class="bubble bubble-4"></span>
-			</div>
-		</div>
-		<div class="absolute inset-x-0 top-24 flex justify-center blur-3xl">
-			<div class="h-64 w-[480px] rounded-full bg-primary/20"></div>
-		</div>
-		<!-- 以上为纯 UI 美化部分 -->
-		<div class="relative">
-			<div class="container">
-				<div class="mb-12 flex items-center justify-between text-white/80">
-					<NuxtLink
-						to="/"
-						class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium transition hover:bg-white/10"
-					>
-						<UIcon name="i-heroicons-arrow-left" />
-						返回面试汪
-					</NuxtLink>
-					<div
-						class="hidden items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs md:flex"
-					>
-						<UIcon name="i-heroicons-shield-check" class="text-emerald-300" />
-						<span>微信官方授权 · 安全登录</span>
-					</div>
-				</div>
-				<div
-					class="grid items-start gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
-				>
-					<div class="flex flex-col gap-8">
-						<LoginPitch />
-						<LoginFlowCard />
-					</div>
-					<div class="relative">
-						<div
-							class="absolute -top-6 -left-8 hidden h-24 w-24 rounded-full border border-white/10 lg:block"
-						></div>
-						<div
-							class="absolute -bottom-6 -right-6 hidden h-20 w-20 rounded-full border border-white/10 lg:block"
-						></div>
+        <span class="bubble bubble-1" />
+        <span class="bubble bubble-2" />
+        <span class="bubble bubble-3" />
+        <span class="bubble bubble-4" />
+      </div>
+    </div>
+    <div class="absolute inset-x-0 top-24 flex justify-center blur-3xl">
+      <div class="h-64 w-[480px] rounded-full bg-primary/20" />
+    </div>
+    <!-- 以上为纯 UI 美化部分 -->
+    <div class="relative">
+      <div class="container">
+        <div class="mb-12 flex items-center justify-between text-white/80">
+          <NuxtLink
+            to="/"
+            class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium transition hover:bg-white/10"
+          >
+            <UIcon name="i-heroicons-arrow-left" />
+            返回面试汪
+          </NuxtLink>
+          <div
+            class="hidden items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs md:flex"
+          >
+            <UIcon
+              name="i-heroicons-shield-check"
+              class="text-emerald-300"
+            />
+            <span>微信官方授权 · 安全登录</span>
+          </div>
+        </div>
+        <div
+          class="grid items-start gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
+        >
+          <div class="flex flex-col gap-8">
+            <LoginPitch />
+            <LoginFlowCard />
+          </div>
+          <div class="relative">
+            <div
+              class="absolute -top-6 -left-8 hidden h-24 w-24 rounded-full border border-white/10 lg:block"
+            />
+            <div
+              class="absolute -bottom-6 -right-6 hidden h-20 w-20 rounded-full border border-white/10 lg:block"
+            />
 
-						<LoginWeChatPanel @refresh-qr="handleQrRefresh" />
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
+            <LoginWeChatPanel @refresh-qr="handleQrRefresh" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </template>
 
 <script setup>
@@ -70,30 +73,30 @@ import LoginWeChatPanel from '../components/login/LoginWeChatPanel.vue'
 import LoginFlowCard from '../components/login/LoginFlowCard.vue'
 
 definePageMeta({
-	layout: 'auth'
+  layout: 'auth',
 })
 
 useHead({
-	title: '登录面试汪 - AI 面试平台',
-	bodyAttrs: {
-		class: 'bg-neutral-900'
-	}
+  title: '登录面试汪 - AI 面试平台',
+  bodyAttrs: {
+    class: 'bg-neutral-900',
+  },
 })
 
 useSeoMeta({
-	title: '登录面试汪 - AI 面试平台',
-	description:
-		'通过微信扫码或微信快速登录面试汪，继续你的 AI 模拟面试训练，获取针对岗位的实时反馈与结构化评估。'
+  title: '登录面试汪 - AI 面试平台',
+  description:
+		'通过微信扫码或微信快速登录面试汪，继续你的 AI 模拟面试训练，获取针对岗位的实时反馈与结构化评估。',
 })
 
 const toast = useToast()
 
 const handleQrRefresh = () => {
-	toast.add({
-		title: '二维码已更新',
-		description: '请使用微信「扫一扫」再次尝试登录。',
-		color: 'primary'
-	})
+  toast.add({
+    title: '二维码已更新',
+    description: '请使用微信「扫一扫」再次尝试登录。',
+    color: 'primary',
+  })
 }
 </script>
 

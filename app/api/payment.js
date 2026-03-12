@@ -8,10 +8,10 @@
  * source：来源，web, h5
  */
 export const createOrderAPI = ($api, body) => {
-	return $api(`/payment/order`, {
-		method: 'POST',
-		body
-	})
+  return $api(`/payment/order`, {
+    method: 'POST',
+    body,
+  })
 }
 
 /**
@@ -20,8 +20,8 @@ export const createOrderAPI = ($api, body) => {
  * channel：支付渠道，alipay, wechat
  */
 export const queryOrderStatusAPI = ($api, body) => {
-	return $api(`/payment/order/status`, {
-		method: 'POST',
-		body
-	})
+  return $api(`/payment/order/status`, {
+    method: 'POST',
+    body,
+  })
 }
