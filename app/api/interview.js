@@ -1,3 +1,4 @@
+// jalontsui read sse流式数据实现方法
 const ssePost = (path, params, options) => {
   if (typeof window === 'undefined') {
     return { close: () => {} };

@@ -165,7 +165,8 @@ export default defineNuxtConfig({
       resumePreviewUrl:
 				process.env.VITE_RESUME_PREVIEW_URL || 'https://lgdsunday.club/',
     },
-  }, srcDir: 'app',
+  },
+  srcDir: 'app',
 
   // 别名
   alias: { '@': path.resolve(__dirname, './app') },
