@@ -161,13 +161,13 @@
 </template>
 
 <script setup>
-import { onMounted, onUnmounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
-import { useUserStore } from '@/stores/user'
-import interviewAvatar from '@/assets/imgs/interview.png'
+import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { useUserStore } from '@/stores/user';
+import interviewAvatar from '@/assets/imgs/interview.png';
 
-const userStore = useUserStore()
-const confirmLogoutOpen = ref(false)
+const userStore = useUserStore();
+const confirmLogoutOpen = ref(false);
 
 const userMenuItems = [
   [
@@ -183,51 +183,51 @@ const userMenuItems = [
       label: '退出登录',
       icon: 'i-heroicons-arrow-left-on-rectangle',
       onSelect: () => {
-        confirmLogoutOpen.value = true
+        confirmLogoutOpen.value = true;
       },
     },
   ],
-]
+];
 
 const handleConfirmLogout = () => {
-  userStore.logout()
-  confirmLogoutOpen.value = false
-  navigateTo('/')
-}
+  userStore.logout();
+  confirmLogoutOpen.value = false;
+  navigateTo('/');
+};
 
-const scrolled = ref(false)
-const activeNav = ref(null)
-const route = useRoute()
+const scrolled = ref(false);
+const activeNav = ref(null);
+const route = useRoute();
 
 const setActiveByRoute = () => {
-  if (route.path === '/faq') activeNav.value = 'faq'
-  else if (route.path === '/contact') activeNav.value = 'contact'
-  else if (route.path === '/start') activeNav.value = 'start'
+  if (route.path === '/faq') activeNav.value = 'faq';
+  else if (route.path === '/contact') activeNav.value = 'contact';
+  else if (route.path === '/start') activeNav.value = 'start';
   else if (route.path === '/' && route.hash === '#features')
-    activeNav.value = 'features'
+    activeNav.value = 'features';
   else if (route.path === '/' && route.hash === '#steps')
-    activeNav.value = 'steps'
-  else if (route.path === '/') activeNav.value = null
-}
+    activeNav.value = 'steps';
+  else if (route.path === '/') activeNav.value = null;
+};
 watch(
   () => route.fullPath,
   () => setActiveByRoute(),
   { immediate: true },
-)
+);
 
 onMounted(() => {
   // 头部滚动阴影
   const onScroll = () => {
-    scrolled.value = window.scrollY > 8
-  }
-  onScroll()
-  window.addEventListener('scroll', onScroll, { passive: true })
+    scrolled.value = window.scrollY > 8;
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
 
   // 滚动高亮逻辑（首页锚点）
-  let observer = null
-  const features = document.getElementById('features')
-  const steps = document.getElementById('steps')
-  const targets = [features, steps].filter(Boolean)
+  let observer = null;
+  const features = document.getElementById('features');
+  const steps = document.getElementById('steps');
+  const targets = [features, steps].filter(Boolean);
   if (targets.length) {
     observer = new IntersectionObserver(
       (entries) => {
@@ -235,23 +235,23 @@ onMounted(() => {
           .filter(e => e.isIntersecting)
           .sort(
             (a, b) => (b.intersectionRatio || 0) - (a.intersectionRatio || 0),
-          )[0]
+          )[0];
         if (visible) {
-          const id = visible.target.id
-          if (id === 'features') activeNav.value = 'features'
-          else if (id === 'steps') activeNav.value = 'steps'
+          const id = visible.target.id;
+          if (id === 'features') activeNav.value = 'features';
+          else if (id === 'steps') activeNav.value = 'steps';
         }
       },
       { rootMargin: '0px 0px -40% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] },
-    )
-    if (observer) targets.forEach(t => observer.observe(t))
+    );
+    if (observer) targets.forEach(t => observer.observe(t));
   }
 
   onUnmounted(() => {
-    window.removeEventListener('scroll', onScroll)
-    if (observer) observer.disconnect()
-  })
-})
+    window.removeEventListener('scroll', onScroll);
+    if (observer) observer.disconnect();
+  });
+});
 </script>
 
 <style scoped></style>

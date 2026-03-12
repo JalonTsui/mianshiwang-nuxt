@@ -228,24 +228,24 @@
 </template>
 
 <script setup>
-import { useHead } from 'nuxt/app'
-import { SEO } from '@/constants/seo'
-import { ref, computed, onMounted } from 'vue'
-import jobCatalog from '@/data/job-categories.json'
-import { useInterviewStore } from '@/stores/interview'
-import { useToast } from '#imports'
-import { navigateTo } from '#app'
-import ResumeSelector from '@/components/interview/ResumeSelector.vue'
-import { useGlobalModal } from '@/composables/useGlobalModal'
-import ServiceSelectionContent from '@/components/interview/ServiceSelectionContent.vue'
-import { serviceHighlights, SERVICE_TAGS } from '@/constants/vip'
-import { useUserStore } from '@/stores/user'
+import { useHead } from 'nuxt/app';
+import { SEO } from '@/constants/seo';
+import { ref, computed, onMounted } from 'vue';
+import jobCatalog from '@/data/job-categories.json';
+import { useInterviewStore } from '@/stores/interview';
+import { useToast } from '#imports';
+import { navigateTo } from '#app';
+import ResumeSelector from '@/components/interview/ResumeSelector.vue';
+import { useGlobalModal } from '@/composables/useGlobalModal';
+import ServiceSelectionContent from '@/components/interview/ServiceSelectionContent.vue';
+import { serviceHighlights, SERVICE_TAGS } from '@/constants/vip';
+import { useUserStore } from '@/stores/user';
 
 definePageMeta({
   requiresAuth: true,
   middleware: 'auth',
   layout: 'interview',
-})
+});
 
 useHead({
   title: `开启 AI 面试服务 - ${SEO.siteName}`,
@@ -256,26 +256,26 @@ useHead({
 				'选择岗位、上传简历，体验面试押题、专项面试模拟、行测+HR面试三大核心服务',
     },
   ],
-})
+});
 
-const emit = defineEmits(['next'])
+const emit = defineEmits(['next']);
 
-const userStore = useUserStore()
+const userStore = useUserStore();
 
-const interviewStore = useInterviewStore()
+const interviewStore = useInterviewStore();
 // 确定当前为 第一步
-interviewStore.currentStep = 1
+interviewStore.currentStep = 1;
 // 重置面试状态
-interviewStore.reset()
+interviewStore.reset();
 
-const toast = useToast()
-const globalModal = useGlobalModal()
+const toast = useToast();
+const globalModal = useGlobalModal();
 
-const searchQuery = ref('')
-const activeCategory = ref('all')
-const showAllCategories = ref(false)
+const searchQuery = ref('');
+const activeCategory = ref('all');
+const showAllCategories = ref(false);
 
-const catalogCategories = jobCatalog.categories ?? []
+const catalogCategories = jobCatalog.categories ?? [];
 
 const categories = [
   { key: 'all', label: '全部' },
@@ -283,72 +283,72 @@ const categories = [
     key: category.key,
     label: category.label,
   })),
-]
+];
 
 const positions = ref(
   (jobCatalog.positions ?? []).map((position, index) => ({
     ...position,
     id: position.positionId || `position-${index}`,
   })),
-)
+);
 
 const selectPosition = (position) => {
-  interviewStore.setSelectedPosition(position)
-}
+  interviewStore.setSelectedPosition(position);
+};
 
 const handleCategoryFilter = (categoryKey) => {
-  activeCategory.value = categoryKey
-  searchQuery.value = '' // 清空搜索
-}
+  activeCategory.value = categoryKey;
+  searchQuery.value = ''; // 清空搜索
+};
 
 const handleSearch = () => {
   // 搜索时自动清除分类筛选
   if (searchQuery.value.trim()) {
-    activeCategory.value = 'all'
+    activeCategory.value = 'all';
   }
-}
+};
 
 const clearPosition = () => {
-  interviewStore.setSelectedPosition(null)
-  searchQuery.value = ''
-  activeCategory.value = 'all'
-}
+  interviewStore.setSelectedPosition(null);
+  searchQuery.value = '';
+  activeCategory.value = 'all';
+};
 
 const filteredPositions = computed(() => {
-  let result = positions.value
+  let result = positions.value;
 
   // 按分类过滤
   if (activeCategory.value !== 'all') {
-    result = result.filter(p => p.category === activeCategory.value)
+    result = result.filter(p => p.category === activeCategory.value);
   }
 
   // 按搜索关键词过滤
   if (searchQuery.value.trim()) {
-    const query = searchQuery.value.toLowerCase().trim()
-    console.log('result', result)
+    const query = searchQuery.value.toLowerCase().trim();
+    console.log('result', result);
 
     result = result.filter(
       p =>
         p.positionName.toLowerCase().includes(query)
         || p.description.toLowerCase().includes(query),
-    )
+    );
   }
 
-  return result
-})
+  return result;
+});
 
 const canProceed = computed(() => {
   return (
     interviewStore.selectedPosition
     && interviewStore.resumeType
     && (interviewStore.resumeId || interviewStore.resumeText)
-  )
-})
+  );
+});
 
 const getCategoryLabel = (category) => {
-  const cat = categories.find(c => c.key === category)
-  return cat ? cat.label : category
-}
+  const cat = categories.find(c => c.key === category);
+  return cat ? cat.label : category;
+};
 
 const serviceOptionMeta = {
   [SERVICE_TAGS.RESUME]: {
@@ -369,7 +369,7 @@ const serviceOptionMeta = {
     badgeClass: 'text-violet-700 bg-violet-100',
     badgeIcon: 'i-heroicons-chat-bubble-left-right',
   },
-}
+};
 
 const serviceOptions = computed(() =>
   serviceHighlights.map(item => ({
@@ -379,34 +379,34 @@ const serviceOptions = computed(() =>
     badgeClass: serviceOptionMeta[item.id]?.badgeClass,
     badgeIcon: serviceOptionMeta[item.id]?.badgeIcon,
   })),
-)
+);
 
 const serviceRouteMap = {
   [SERVICE_TAGS.RESUME]: '/interview?serviceType=resume&step=input',
   [SERVICE_TAGS.SPECIAL]: '/interview?serviceType=special&step=input',
   [SERVICE_TAGS.BEHAVIOR]: '/interview?serviceType=behavior&step=input',
-}
+};
 
 const presentServiceSelection = () => {
-  let controller = null
+  let controller = null;
 
   const handleSelection = async (serviceId) => {
-    interviewStore.setSelectedService(serviceId)
+    interviewStore.setSelectedService(serviceId);
 
-    const target = serviceRouteMap[serviceId]
-    controller?.close('selected')
+    const target = serviceRouteMap[serviceId];
+    controller?.close('selected');
 
     if (target) {
-      await navigateTo(target)
+      await navigateTo(target);
     }
     else {
       toast.add({
         title: '暂未开放',
         description: '该服务暂未配置跳转地址，请稍后再试',
         color: 'warning',
-      })
+      });
     }
-  }
+  };
 
   controller = globalModal.showModal({
     title: '选择下一步体验',
@@ -417,23 +417,23 @@ const presentServiceSelection = () => {
       onSelect: handleSelection,
     },
     buttons: [],
-  })
-}
+  });
+};
 
 const handleNext = async () => {
   if (!canProceed.value) {
     globalModal.showModal({
       title: '提示',
       content: '选择「岗位」和「简历」后，即可开始面试',
-    })
+    });
     // toast.add({
     // 	title: '请完成必填项',
     // 	description: '请选择岗位并选择简历或输入简历内容',
     // 	color: 'warning'
     // })
-    return
+    return;
   }
 
-  presentServiceSelection()
-}
+  presentServiceSelection();
+};
 </script>

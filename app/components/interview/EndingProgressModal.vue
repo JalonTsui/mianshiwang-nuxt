@@ -114,35 +114,35 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
-import { useGlobalModal } from '@/composables/useGlobalModal'
+import { onMounted, ref } from 'vue';
+import { useGlobalModal } from '@/composables/useGlobalModal';
 
 const props = defineProps({
   onFinished: { type: Function, required: true },
-})
+});
 
-const percent = ref(0)
-const step = ref(0)
+const percent = ref(0);
+const step = ref(0);
 
 onMounted(async () => {
-  step.value = 1
-  await new Promise(r => setTimeout(r, 2200))
-  percent.value = 34
-  step.value = 2
-  await new Promise(r => setTimeout(r, 2300))
-  percent.value = 67
-  step.value = 3
-  await new Promise(r => setTimeout(r, 2500))
-  percent.value = 100
+  step.value = 1;
+  await new Promise(r => setTimeout(r, 2200));
+  percent.value = 34;
+  step.value = 2;
+  await new Promise(r => setTimeout(r, 2300));
+  percent.value = 67;
+  step.value = 3;
+  await new Promise(r => setTimeout(r, 2500));
+  percent.value = 100;
 
   try {
-    await props.onFinished()
+    await props.onFinished();
   }
   finally {
-    const gm = useGlobalModal()
-    gm.closeModal('completed')
+    const gm = useGlobalModal();
+    gm.closeModal('completed');
   }
-})
+});
 </script>
 
 <style scoped></style>

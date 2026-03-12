@@ -92,7 +92,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed } from 'vue';
 
 const props = defineProps({
   data: {
@@ -105,68 +105,68 @@ const props = defineProps({
     type: Number,
     default: 300,
   },
-})
+});
 
 // 雷达图层级（网格圈数）
-const levels = 4
-const radius = 80 // 半径
+const levels = 4;
+const radius = 80; // 半径
 
 // 计算角度
-const angleSlice = computed(() => (Math.PI * 2) / props.data.length)
+const angleSlice = computed(() => (Math.PI * 2) / props.data.length);
 
 // 获取多边形顶点坐标 (用于绘制网格)
 const getPolygonPoints = (level) => {
-  const levelRadius = (radius / levels) * level
+  const levelRadius = (radius / levels) * level;
   return props.data
     .map((_, i) => {
-      const angle = i * angleSlice.value - Math.PI / 2 // -PI/2 为了从正上方开始
+      const angle = i * angleSlice.value - Math.PI / 2; // -PI/2 为了从正上方开始
       return `${levelRadius * Math.cos(angle)},${
         levelRadius * Math.sin(angle)
-      }`
+      }`;
     })
-    .join(' ')
-}
+    .join(' ');
+};
 
 // 轴线终点坐标
 const axisPoints = computed(() => {
   return props.data.map((_, i) => {
-    const angle = i * angleSlice.value - Math.PI / 2
+    const angle = i * angleSlice.value - Math.PI / 2;
     return {
       x: radius * Math.cos(angle),
       y: radius * Math.sin(angle),
-    }
-  })
-})
+    };
+  });
+});
 
 // 数据点坐标
 const dataPoints = computed(() => {
   return props.data.map((item, i) => {
-    const angle = i * angleSlice.value - Math.PI / 2
+    const angle = i * angleSlice.value - Math.PI / 2;
     // 假设分数是 0-100
-    const scoreRadius = (item.score / 100) * radius
+    const scoreRadius = (item.score / 100) * radius;
     return {
       x: scoreRadius * Math.cos(angle),
       y: scoreRadius * Math.sin(angle),
-    }
-  })
-})
+    };
+  });
+});
 
 // 数据多边形路径字符串
 const dataPointsString = computed(() => {
-  return dataPoints.value.map(p => `${p.x},${p.y}`).join(' ')
-})
+  return dataPoints.value.map(p => `${p.x},${p.y}`).join(' ');
+});
 
 // 标签坐标
 const labelPoints = computed(() => {
-  const labelRadius = radius + 20 // 标签距离圆心的距离
+  const labelRadius = radius + 20; // 标签距离圆心的距离
   return props.data.map((_, i) => {
-    const angle = i * angleSlice.value - Math.PI / 2
+    const angle = i * angleSlice.value - Math.PI / 2;
     return {
       x: labelRadius * Math.cos(angle),
       y: labelRadius * Math.sin(angle),
-    }
-  })
-})
+    };
+  });
+});
 </script>
 
 <style scoped>

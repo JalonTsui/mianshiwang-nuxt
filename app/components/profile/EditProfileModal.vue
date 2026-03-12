@@ -121,11 +121,11 @@
 </template>
 
 <script setup>
-import { ref, watch, computed } from 'vue'
-import { useToast } from '#imports'
-import { updateUserInfoAPI } from '@/api/user'
-import { useUserStore } from '@/stores/user'
-import { getOSSClient } from '@/utils/sts'
+import { ref, watch, computed } from 'vue';
+import { useToast } from '#imports';
+import { updateUserInfoAPI } from '@/api/user';
+import { useUserStore } from '@/stores/user';
+import { getOSSClient } from '@/utils/sts';
 
 const props = defineProps({
   open: {
@@ -140,32 +140,32 @@ const props = defineProps({
       avatar: '',
     }),
   },
-})
+});
 
-const emit = defineEmits(['update:open'])
-const userStore = useUserStore()
-const { $api } = useNuxtApp()
+const emit = defineEmits(['update:open']);
+const userStore = useUserStore();
+const { $api } = useNuxtApp();
 
-const toast = useToast()
-const loading = ref(false)
-const avatarUploading = ref(false)
-const avatarInputRef = ref(null)
+const toast = useToast();
+const loading = ref(false);
+const avatarUploading = ref(false);
+const avatarInputRef = ref(null);
 
 const isOpen = computed({
   get: () => props.open,
   set: value => emit('update:open', value),
-})
+});
 
 const formData = ref({
   username: '',
   email: '',
   avatar: '',
-})
+});
 
 const errors = ref({
   username: '',
   email: '',
-})
+});
 
 // 监听 userInfo 变化，初始化表单数据
 watch(
@@ -176,11 +176,11 @@ watch(
         username: newVal.username || '',
         email: newVal.email || '',
         avatar: newVal.avatar || '',
-      }
+      };
     }
   },
   { immediate: true, deep: true },
-)
+);
 
 // 监听弹窗打开，重置表单
 watch(isOpen, (open) => {
@@ -189,31 +189,31 @@ watch(isOpen, (open) => {
       username: props.userInfo.username || '',
       email: props.userInfo.email || '',
       avatar: props.userInfo.avatar || '',
-    }
+    };
     errors.value = {
       username: '',
       email: '',
-    }
+    };
   }
-})
+});
 
 // 触发头像上传
 const triggerAvatarUpload = () => {
-  avatarInputRef.value?.click()
-}
+  avatarInputRef.value?.click();
+};
 
 // 处理头像选择
 const handleAvatarChange = async (event) => {
-  const file = event.target.files?.[0]
-  if (!file) return
+  const file = event.target.files?.[0];
+  if (!file) return;
 
   // 验证文件类型
   if (!file.type.startsWith('image/')) {
     toast.add({
       title: '请选择图片文件',
       color: 'error',
-    })
-    return
+    });
+    return;
   }
 
   // 验证文件大小（限制 500 kb）
@@ -221,131 +221,131 @@ const handleAvatarChange = async (event) => {
     toast.add({
       title: '图片大小不能超过 500KB',
       color: 'error',
-    })
-    return
+    });
+    return;
   }
 
-  avatarUploading.value = true
+  avatarUploading.value = true;
   try {
     // 预览图片（使用 FileReader）
-    const reader = new FileReader()
+    const reader = new FileReader();
     reader.onload = (e) => {
       // 实际上传到服务器
-      updateAvatar(file)
-    }
-    reader.readAsDataURL(file)
+      updateAvatar(file);
+    };
+    reader.readAsDataURL(file);
   }
   catch (error) {
     toast.add({
       title: '上传失败',
       description: error.message,
       color: 'error',
-    })
+    });
   }
   finally {
-    avatarUploading.value = false
+    avatarUploading.value = false;
   }
 
-  let ossClient = null
+  let ossClient = null;
   const updateAvatar = async (file) => {
     if (!ossClient) {
-      ossClient = await getOSSClient($api)
+      ossClient = await getOSSClient($api);
     }
     try {
       // 因为当前凭证只具备 images 文件夹下的访问权限，所以图片需要上传到 images/xxx.xx 。否则你将得到一个 《AccessDeniedError: You have no right to access this object because of bucket acl.》 的错误
-      const fileTypeArr = file.type.split('/')
+      const fileTypeArr = file.type.split('/');
       const fileName = `${userStore.userInfo.openid}/${Date.now()}.${
         fileTypeArr[fileTypeArr.length - 1]
-      }`
+      }`;
 
       // 文件存放路径，文件
-      const res = await ossClient.put(`user-img/${fileName}`, file)
-      formData.value.avatar = res.url
-      event.target.value = ''
+      const res = await ossClient.put(`user-img/${fileName}`, file);
+      formData.value.avatar = res.url;
+      event.target.value = '';
     }
     catch (e) {
-      event.target.value = ''
+      event.target.value = '';
       toast.add({
         title: '头像上传失败',
         description: e.message,
         color: 'error',
-      })
+      });
     }
-  }
-}
+  };
+};
 
 // 验证表单
 const validate = () => {
   // 简单验证下，用户名在 2 ~ 20 个字符之间
   if (!formData.value.username.trim()) {
-    errors.value.username = '请输入用户名'
-    return false
+    errors.value.username = '请输入用户名';
+    return false;
   }
   else if (formData.value.username.trim().length < 2) {
-    errors.value.username = '用户名至少需要2个字符'
-    return false
+    errors.value.username = '用户名至少需要2个字符';
+    return false;
   }
   else if (formData.value.username.trim().length > 20) {
-    errors.value.username = '用户名不能超过20个字符'
-    return false
+    errors.value.username = '用户名不能超过20个字符';
+    return false;
   }
   // 验证邮箱
   if (
     formData.value.email
     && !/^[^\s@]+@[^\s@][^\s.@]*\.[^\s@]+$/.test(formData.value.email)
   ) {
-    errors.value.email = '请输入有效的邮箱地址'
-    return false
+    errors.value.email = '请输入有效的邮箱地址';
+    return false;
   }
 
-  return true
-}
+  return true;
+};
 
 // 处理提交
 const handleSubmit = async () => {
   if (!validate()) {
-    return
+    return;
   }
 
-  loading.value = true
+  loading.value = true;
   try {
     const updatedInfo = {
       username: formData.value.username.trim(),
       email: formData.value.email.trim() || '',
       avatar: formData.value.avatar,
-    }
+    };
 
     // 通过接口修改用户信息
-    const res = await updateUserInfoAPI($api, updatedInfo)
+    const res = await updateUserInfoAPI($api, updatedInfo);
 
     // 提示用户修改成功，关闭 dialog，修改 userSotre 中的数据
     toast.add({
       title: '个人信息修改成功',
       color: 'success',
-    })
-    isOpen.value = false
+    });
+    isOpen.value = false;
     // 更新 userStore 中的数据
     userStore.userInfo = {
       ...userStore.userInfo,
       ...updatedInfo,
-    }
+    };
   }
   catch (error) {
     toast.add({
       title: '保存失败',
       description: error.message,
       color: 'error',
-    })
+    });
   }
   finally {
-    loading.value = false
+    loading.value = false;
   }
-}
+};
 
 // 处理取消
 const handleCancel = () => {
-  isOpen.value = false
-}
+  isOpen.value = false;
+};
 </script>
 
 <style scoped></style>

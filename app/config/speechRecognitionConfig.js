@@ -60,7 +60,7 @@ export const PROJECT_TECH_VOCABULARY = {
   奥拉扣: 'Oracle',
   SQL撕儿瓦: 'SQL Server',
   撕扣欧莱特: 'SQLite',
-}
+};
 
 /**
  * 项目特定的业务词汇
@@ -92,7 +92,7 @@ export const PROJECT_BUSINESS_VOCABULARY = {
   SLA: 'SLA',
   QPS: 'QPS',
   TPS: 'TPS',
-}
+};
 
 /**
  * 行业特定词汇
@@ -138,7 +138,7 @@ export const INDUSTRY_VOCABULARY = {
     诊断: '诊断',
     处方: '处方',
   },
-}
+};
 
 /**
  * 自定义同音字纠错规则
@@ -158,7 +158,7 @@ export const CUSTOM_HOMOPHONE_CORRECTIONS = {
   函素: '函数',
   街口: '接口',
   数剧库: '数据库',
-}
+};
 
 /**
  * 自定义标点规则
@@ -204,7 +204,7 @@ export const CUSTOM_PUNCTUATION_RULES = {
     '或者',
     '以及',
   ],
-}
+};
 
 /**
  * 优化器默认配置
@@ -233,7 +233,7 @@ export const DEFAULT_OPTIMIZER_CONFIG = {
 
   // 是否启用上下文感知优化
   enableContextAware: true,
-}
+};
 
 /**
  * 根据职业获取推荐配置
@@ -291,9 +291,9 @@ export function getOptimizerConfigByProfession(profession) {
         ...PROJECT_BUSINESS_VOCABULARY,
       },
     },
-  }
+  };
 
-  return configs[profession] || configs.general
+  return configs[profession] || configs.general;
 }
 
 /**
@@ -304,17 +304,17 @@ export function getAllCustomVocabulary(industry = null) {
     ...PROJECT_TECH_VOCABULARY,
     ...PROJECT_BUSINESS_VOCABULARY,
     ...CUSTOM_HOMOPHONE_CORRECTIONS,
-  }
+  };
 
   // 如果指定了行业，添加行业词汇
   if (industry && INDUSTRY_VOCABULARY[industry]) {
     return {
       ...base,
       ...INDUSTRY_VOCABULARY[industry],
-    }
+    };
   }
 
-  return base
+  return base;
 }
 
 export default {
@@ -326,4 +326,4 @@ export default {
   DEFAULT_OPTIMIZER_CONFIG,
   getOptimizerConfigByProfession,
   getAllCustomVocabulary,
-}
+};

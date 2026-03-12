@@ -48,15 +48,15 @@
 </template>
 
 <script setup>
-import { useInterviewStore } from '@/stores/interview'
-import { navigateTo } from '#imports'
+import { useInterviewStore } from '@/stores/interview';
+import { navigateTo } from '#imports';
 
-const interviewStore = useInterviewStore()
+const interviewStore = useInterviewStore();
 
 const handleRetry = () => {
   // 清空选择的所有内容
-  interviewStore.reset()
+  interviewStore.reset();
   // 跳转到选择岗位页面
-  navigateTo('/interview/start')
-}
+  navigateTo('/interview/start');
+};
 </script>

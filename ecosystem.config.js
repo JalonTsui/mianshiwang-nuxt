@@ -1,6 +1,6 @@
 // 启动指令：pm2 start /sunday/resume/mian-shi-wang/ecosystem.config.js
 // 启动指令：pm2 start ecosystem.config.js
-const path = require('node:path')
+const path = require('node:path');
 
 module.exports = {
   apps: [
@@ -14,4 +14,4 @@ module.exports = {
       },
     },
   ],
-}
+};

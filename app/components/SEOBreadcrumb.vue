@@ -84,7 +84,7 @@ const props = defineProps({
     type: Array,
     default: () => [],
     validator: (items) => {
-      return items.every(item => item.name)
+      return items.every(item => item.name);
     },
   },
 
@@ -99,21 +99,21 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
-})
+});
 
 /**
  * 计算最终的面包屑列表
  */
 const breadcrumbs = computed(() => {
-  const list = [...props.items]
+  const list = [...props.items];
 
   // 如果需要显示首页且第一项不是首页，则添加首页
   if (props.showHome && list.length > 0 && list[0].url !== '/') {
-    list.unshift({ name: '首页', url: '/' })
+    list.unshift({ name: '首页', url: '/' });
   }
 
-  return list
-})
+  return list;
+});
 </script>
 
 <style scoped>

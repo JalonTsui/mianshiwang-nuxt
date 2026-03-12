@@ -57,46 +57,46 @@
 </template>
 
 <script setup>
-import { computed, onMounted, watch } from 'vue'
-import { useRoute, navigateTo, useToast } from '#imports'
-import { useInterviewStore } from '@/stores/interview'
-import { useUserStore } from '@/stores/user'
-import { SERVICE_TAGS, serviceHighlights } from '@/constants/vip'
-import InterviewSidebar from '@/components/interview/InterviewSidebar.vue'
-import { getUserInfoAPI } from '@/api/user'
-import { isEmpty } from '@/utils'
+import { computed, onMounted, watch } from 'vue';
+import { useRoute, navigateTo, useToast } from '#imports';
+import { useInterviewStore } from '@/stores/interview';
+import { useUserStore } from '@/stores/user';
+import { SERVICE_TAGS, serviceHighlights } from '@/constants/vip';
+import InterviewSidebar from '@/components/interview/InterviewSidebar.vue';
+import { getUserInfoAPI } from '@/api/user';
+import { isEmpty } from '@/utils';
 
-const route = useRoute()
-const toast = useToast()
-const interviewStore = useInterviewStore()
-const userStore = useUserStore()
-const { $api } = useNuxtApp()
+const route = useRoute();
+const toast = useToast();
+const interviewStore = useInterviewStore();
+const userStore = useUserStore();
+const { $api } = useNuxtApp();
 
 // 页面标题映射
 const pageTitle = computed(() => {
   if (route.path === '/interview/start') {
-    return '选择岗位与简历'
+    return '选择岗位与简历';
   }
 
   // 处理统一的 /interview 页面
   if (route.path === '/interview' || route.path === '/interview/') {
-    const serviceType = route.query.serviceType
+    const serviceType = route.query.serviceType;
     if (serviceType === SERVICE_TAGS.RESUME) {
-      return serviceHighlights[0].title
+      return serviceHighlights[0].title;
     }
     else if (serviceType === SERVICE_TAGS.SPECIAL) {
-      return serviceHighlights[1].title
+      return serviceHighlights[1].title;
     }
     else if (serviceType === SERVICE_TAGS.BEHAVIOR) {
-      return serviceHighlights[2].title
+      return serviceHighlights[2].title;
     }
     else {
-      return '未知路径'
+      return '未知路径';
     }
   }
 
-  return ''
-})
+  return '';
+});
 
 // 服务路径与服务类型的映射
 const serviceRouteMap = {
@@ -104,26 +104,26 @@ const serviceRouteMap = {
   '/interview/resume': SERVICE_TAGS.RESUME,
   '/interview/behavior': SERVICE_TAGS.BEHAVIOR,
   '/interview': null, // 统一页面，从 query 参数获取
-}
+};
 
 // 获取用户信息
 const fetchUserInfo = async () => {
   try {
-    const userInfo = await getUserInfoAPI($api)
-    userStore.updateUserInfo(userInfo)
-    console.log('用户信息已更新:', userInfo)
+    const userInfo = await getUserInfoAPI($api);
+    userStore.updateUserInfo(userInfo);
+    console.log('用户信息已更新:', userInfo);
   }
   catch (error) {
-    console.error('获取用户信息失败:', error)
+    console.error('获取用户信息失败:', error);
   }
-}
+};
 
 // 统一的路由守卫逻辑
 onMounted(() => {
-  const currentPath = route.path
+  const currentPath = route.path;
 
   // 获取用户信息
-  fetchUserInfo()
+  fetchUserInfo();
 
   // 报告页面守卫
   if (currentPath === '/interview/report') {
@@ -134,11 +134,11 @@ onMounted(() => {
         [SERVICE_TAGS.SPECIAL]: `/interview?serviceType=special&step=interview`,
         [SERVICE_TAGS.RESUME]: `/interview?serviceType=resume&step=input`,
         [SERVICE_TAGS.BEHAVIOR]: `/interview?serviceType=behavior&step=interview`,
-      }
+      };
       const targetPath
-        = serviceTypeMap[interviewStore.selectedService] || '/interview/start'
-      navigateTo(targetPath)
-      return
+        = serviceTypeMap[interviewStore.selectedService] || '/interview/start';
+      navigateTo(targetPath);
+      return;
     }
   }
 
@@ -146,38 +146,38 @@ onMounted(() => {
   if (currentPath === '/interview' || currentPath === '/interview/') {
     // 检查是否已选择岗位
     if (isEmpty(interviewStore.selectedPosition) && !route.query.resultId) {
-      navigateTo('/interview/start')
-      return
+      navigateTo('/interview/start');
+      return;
     }
 
     // 获取服务类型并检查是否匹配
-    const serviceType = route.query.serviceType
+    const serviceType = route.query.serviceType;
     if (
       serviceType
       && interviewStore.selectedService !== serviceType
       && !route.query.resultId
     ) {
-      navigateTo('/interview/start')
-      return
+      navigateTo('/interview/start');
+      return;
     }
   }
 
   // 旧的服务页面守卫（special/resume/behavior）- 兼容性保留
-  const requiredService = serviceRouteMap[currentPath]
+  const requiredService = serviceRouteMap[currentPath];
   if (requiredService) {
     // 检查是否已选择岗位
     if (isEmpty(interviewStore.selectedPosition)) {
-      navigateTo('/interview/start')
-      return
+      navigateTo('/interview/start');
+      return;
     }
 
     // 检查服务类型是否匹配
     if (interviewStore.selectedService !== requiredService) {
-      navigateTo('/interview/start')
-      return
+      navigateTo('/interview/start');
+      return;
     }
   }
-})
+});
 
 // 监听路由变化，每次跳转都获取用户信息
 watch(
@@ -185,18 +185,18 @@ watch(
   (newPath, oldPath) => {
     // 只在 interview 路径下的跳转才获取
     if (newPath.startsWith('/interview/') && newPath !== oldPath) {
-      console.log(`路由从 ${oldPath} 跳转到 ${newPath}，获取用户信息`)
-      fetchUserInfo()
+      console.log(`路由从 ${oldPath} 跳转到 ${newPath}，获取用户信息`);
+      fetchUserInfo();
     }
   },
-)
+);
 
 /**
  * 判断是否处于 押题进度条环节
  */
 const isProgressing = computed(() => {
-  return route.query.step === 'progress'
-})
+  return route.query.step === 'progress';
+});
 
 /**
  * 判断是否处于 面试中
@@ -206,15 +206,15 @@ const isInterviewing = computed(() => {
     route.query.step === 'interview'
     && route.query.resultId
     && interviewStore.interviewStatus !== 'ended'
-  )
-})
+  );
+});
 
 /**
  * 判断是否处于历史记录中
  */
 const isHistory = computed(() => {
-  return route.query.history
-})
+  return route.query.history;
+});
 
 const onGoHome = () => {
   if (isProgressing.value) {
@@ -223,8 +223,8 @@ const onGoHome = () => {
       description: '这时跳转会导致白白浪费一次押题机会哦～～',
       color: 'warning',
       icon: 'i-heroicons-lock-closed',
-    })
-    return
+    });
+    return;
   }
 
   // 如果是在面试中，那么需要给用户提示，先结束面试
@@ -234,17 +234,17 @@ const onGoHome = () => {
       description: '注意：中途结束面试，会导致消费一次面试机会哦～～',
       color: 'warning',
       icon: 'i-heroicons-lock-closed',
-    })
-    return
+    });
+    return;
   }
 
-  navigateTo('/')
-}
+  navigateTo('/');
+};
 
 const onGoStart = () => {
   if (isHistory.value) {
-    navigateTo('/history')
-    return
+    navigateTo('/history');
+    return;
   }
 
   if (isProgressing.value) {
@@ -253,8 +253,8 @@ const onGoStart = () => {
       description: '这时跳转会导致白白浪费一次押题机会哦～～',
       color: 'warning',
       icon: 'i-heroicons-lock-closed',
-    })
-    return
+    });
+    return;
   }
 
   // 如果是在面试中，那么需要给用户提示，先结束面试
@@ -264,12 +264,12 @@ const onGoStart = () => {
       description: '注意：中途结束面试，会导致消费一次面试机会哦～～',
       color: 'warning',
       icon: 'i-heroicons-lock-closed',
-    })
-    return
+    });
+    return;
   }
 
-  navigateTo('/interview/start')
-}
+  navigateTo('/interview/start');
+};
 </script>
 
 <style scoped></style>

@@ -16,26 +16,26 @@
 </template>
 
 <script setup>
-import { onMounted, onBeforeUnmount, ref } from 'vue'
+import { onMounted, onBeforeUnmount, ref } from 'vue';
 
-const visible = ref(false)
+const visible = ref(false);
 
 const onScroll = () => {
-  visible.value = window.scrollY > 240
-}
+  visible.value = window.scrollY > 240;
+};
 
 const scrollToTop = () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
 
 onMounted(() => {
-  onScroll()
-  window.addEventListener('scroll', onScroll, { passive: true })
-})
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+});
 
 onBeforeUnmount(() => {
-  window.removeEventListener('scroll', onScroll)
-})
+  window.removeEventListener('scroll', onScroll);
+});
 </script>
 
 <style scoped>

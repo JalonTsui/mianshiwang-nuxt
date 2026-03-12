@@ -19,13 +19,13 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref } from 'vue';
 
-const isHovered = ref(false)
+const isHovered = ref(false);
 
 const handleFeedback = () => {
-  window.open('https://txc.qq.com/products/771442', '_blank')
-}
+  window.open('https://txc.qq.com/products/771442', '_blank');
+};
 </script>
 
 <style scoped>

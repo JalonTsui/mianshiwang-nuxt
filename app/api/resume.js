@@ -4,8 +4,8 @@
  * @returns
  */
 export const getResumeListAPI = ($api) => {
-  return $api(`/resume/getInterviewResumeList`)
-}
+  return $api(`/resume/getInterviewResumeList`);
+};
 
 /**
  * 上传简历的接口
@@ -19,8 +19,8 @@ export const uploadResumeAPI = ($api, body) => {
   return $api(`/resume/uploadResume`, {
     method: 'POST',
     body,
-  })
-}
+  });
+};
 
 /**
  * 删除简历
@@ -33,8 +33,8 @@ export const deleteResumeAPI = ($api, resumeId) => {
     body: {
       resumeId,
     },
-  })
-}
+  });
+};
 
 /**
  * 更新简历名称
@@ -49,5 +49,5 @@ export const updateResumeNameAPI = ($api, { resumeId, resumeName }) => {
       resumeId,
       resumeName,
     },
-  })
-}
+  });
+};

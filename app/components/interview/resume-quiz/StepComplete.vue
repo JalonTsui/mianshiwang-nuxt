@@ -217,9 +217,9 @@
 </template>
 
 <script setup>
-import { useInterviewStore } from '@/stores/interview'
-import { navigateTo } from '#imports'
-import { marked } from 'marked'
+import { useInterviewStore } from '@/stores/interview';
+import { navigateTo } from '#imports';
+import { marked } from 'marked';
 
 defineProps({
   // resume: 面试押题
@@ -237,9 +237,9 @@ defineProps({
     type: String,
     default: '',
   },
-})
+});
 
-defineEmits(['retry', 'next-step', 'navigate-history'])
+defineEmits(['retry', 'next-step', 'navigate-history']);
 
 // 辅助函数
 const getCategoryName = (category) => {
@@ -249,21 +249,21 @@ const getCategoryName = (category) => {
     'soft-skill': '软技能',
     'problem-solving': '问题解决',
     'self-introduction': '自我介绍',
-  }
-  return categoryMap[category] || category
-}
+  };
+  return categoryMap[category] || category;
+};
 
 const getDifficultyConfig = (difficulty) => {
   const difficultyMap = {
     easy: { label: '简单', color: 'green' },
     medium: { label: '中等', color: 'amber' },
     hard: { label: '困难', color: 'red' },
-  }
-  return difficultyMap[difficulty] || { label: difficulty, color: 'gray' }
-}
+  };
+  return difficultyMap[difficulty] || { label: difficulty, color: 'gray' };
+};
 
-const interviewStore = useInterviewStore()
-const globalModal = useGlobalModal()
+const interviewStore = useInterviewStore();
+const globalModal = useGlobalModal();
 
 const handleRetry = () => {
   globalModal.showModal({
@@ -280,12 +280,12 @@ const handleRetry = () => {
         color: 'primary',
         onClick: () => {
           // 清空选择的所有内容
-          interviewStore.reset()
+          interviewStore.reset();
           // 跳转到选择岗位页面
-          navigateTo('/interview/start')
+          navigateTo('/interview/start');
         },
       },
     ],
-  })
-}
+  });
+};
 </script>

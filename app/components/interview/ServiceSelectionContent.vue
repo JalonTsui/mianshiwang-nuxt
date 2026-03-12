@@ -81,11 +81,11 @@ const props = defineProps({
     type: Function,
     default: null,
   },
-})
+});
 
 const handleSelect = (serviceId) => {
-  console.log('serviceId', serviceId)
+  console.log('serviceId', serviceId);
 
-  props.onSelect?.(serviceId)
-}
+  props.onSelect?.(serviceId);
+};
 </script>

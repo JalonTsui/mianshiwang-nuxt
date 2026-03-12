@@ -24,5 +24,5 @@ export default defineNuxtPlugin(() => {
         tagPosition: 'bodyClose',
       },
     ],
-  })
-})
+  });
+});

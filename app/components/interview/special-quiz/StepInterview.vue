@@ -30,52 +30,52 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted } from 'vue'
-import { useInterviewStore } from '@/stores/interview'
-import { useGlobalModal } from '@/composables/useGlobalModal'
-import ThreeDDigitalPeople from '@/components/interview/3DDigitalPeople.vue'
-import AIDialogue from '@/components/interview/AIDialogue.vue'
+import { ref, watch, onMounted } from 'vue';
+import { useInterviewStore } from '@/stores/interview';
+import { useGlobalModal } from '@/composables/useGlobalModal';
+import ThreeDDigitalPeople from '@/components/interview/3DDigitalPeople.vue';
+import AIDialogue from '@/components/interview/AIDialogue.vue';
 
 defineProps({
   serviceType: {
     type: String,
     required: true,
   },
-})
+});
 
-const emit = defineEmits(['handleEndInterview', 'interviewCompleted'])
+const emit = defineEmits(['handleEndInterview', 'interviewCompleted']);
 
-const interviewStore = useInterviewStore()
+const interviewStore = useInterviewStore();
 
-const globalModal = useGlobalModal()
+const globalModal = useGlobalModal();
 
-const showCountdown = ref(false)
-const countdown = ref(5)
+const showCountdown = ref(false);
+const countdown = ref(5);
 
-const AIDialogueRef = ref(null)
+const AIDialogueRef = ref(null);
 
 const startCountdown = () => {
-  showCountdown.value = true
-  countdown.value = 5
+  showCountdown.value = true;
+  countdown.value = 5;
   const timer = setInterval(() => {
-    countdown.value--
+    countdown.value--;
     if (countdown.value <= 0) {
-      clearInterval(timer)
-      showCountdown.value = false
-      AIDialogueRef.value.startInterview()
+      clearInterval(timer);
+      showCountdown.value = false;
+      AIDialogueRef.value.startInterview();
     }
-  }, 1000)
-}
+  }, 1000);
+};
 
 onMounted(() => {
   // 只有空闲状态才需要进行这样的提示
   if (interviewStore.interviewStatus === 'starting') {
     // 改变面试的状态标记
-    interviewStore.interviewStatus = 'starting'
+    interviewStore.interviewStatus = 'starting';
     // 开始倒计时
-    startCountdown()
+    startCountdown();
   }
-})
+});
 </script>
 
 <style scoped>

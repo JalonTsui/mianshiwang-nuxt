@@ -1,5 +1,5 @@
-import { defineStore } from 'pinia'
-import { isEmpty } from '@/utils'
+import { defineStore } from 'pinia';
+import { isEmpty } from '@/utils';
 
 export const useInterviewStore = defineStore('interview', {
   state: () => ({
@@ -70,9 +70,9 @@ jd: ''
   getters: {
     // 返回简历选择的类型: 'resume' | 'text'
     resumeType: (state) => {
-      if (state.resumeId) return 'resume'
-      if (state.resumeText) return 'text'
-      return ''
+      if (state.resumeId) return 'resume';
+      if (state.resumeText) return 'text';
+      return '';
     },
     // 是否可以进入下一步
     canGoToNextStep: (state) => {
@@ -80,12 +80,12 @@ jd: ''
         return (
           !isEmpty(state.selectedPosition)
           && (state.resumeId || state.resumeText)
-        )
+        );
       }
       if (state.currentStep === 2) {
-        return state.interviewStatus === 'ended'
+        return state.interviewStatus === 'ended';
       }
-      return false
+      return false;
     },
 
     // 是否正在进行面试
@@ -93,19 +93,19 @@ jd: ''
       return (
         state.interviewStatus === 'in_progress'
         || state.interviewStatus === 'starting'
-      )
+      );
     },
   },
 
   actions: {
     // 选择岗位
     setSelectedPosition(position) {
-      this.selectedPosition = position
+      this.selectedPosition = position;
     },
 
     // 选择服务类型
     setSelectedService(service) {
-      this.selectedService = service
+      this.selectedService = service;
     },
 
     // 添加消息
@@ -115,74 +115,74 @@ jd: ''
         content,
         timestamp: new Date(),
         ...metadata,
-      })
+      });
     },
 
     // 更新最后一条消息（用于流式输出）- 优化版
     updateLastMessage(content, role = 'interviewer') {
-      const lastMessage = this.messages[this.messages.length - 1]
+      const lastMessage = this.messages[this.messages.length - 1];
 
       // 如果最后一条消息的角色匹配，则更新内容
       if (lastMessage && lastMessage.role === role) {
-        lastMessage.content = content
+        lastMessage.content = content;
       }
       else {
         // 否则创建新消息
-        this.addMessage(role, content)
+        this.addMessage(role, content);
       }
     },
 
     // 更新标准答案（注：只有面试官的提问才有标准答案）
     updateReferenceAnswer(content, index) {
-      this.referenceAnswer[index] = content
+      this.referenceAnswer[index] = content;
     },
 
     // 开始流式消息（创建占位消息）
     startStreamingMessage(role = 'interviewer') {
       // 检查最后一条消息是否已经是该角色的空消息
-      const lastMessage = this.messages[this.messages.length - 1]
+      const lastMessage = this.messages[this.messages.length - 1];
       if (
         !lastMessage
         || lastMessage.role !== role
         || lastMessage.content !== ''
       ) {
-        this.addMessage(role, '')
+        this.addMessage(role, '');
       }
     },
 
     // 设置报告
     setReport(report, plan7Days) {
-      this.report = report
-      this.plan7Days = plan7Days
-      this.reportGenerated = true
-      this.currentStep = 3
+      this.report = report;
+      this.plan7Days = plan7Days;
+      this.reportGenerated = true;
+      this.currentStep = 3;
     },
 
     // 重置面试数据
     resetInterview() {
-      this.interviewId = null
-      this.interviewStatus = 'idle'
-      this.interviewDuration = '00:00:00'
-      this.messages = []
-      this.interviewerName = '正在分配面试官...'
-      this.interviewEventType = 'start'
-      this.sessionId = null
-      this.report = null
-      this.plan7Days = null
-      this.reportGenerated = false
-      this.selectedService = null
+      this.interviewId = null;
+      this.interviewStatus = 'idle';
+      this.interviewDuration = '00:00:00';
+      this.messages = [];
+      this.interviewerName = '正在分配面试官...';
+      this.interviewEventType = 'start';
+      this.sessionId = null;
+      this.report = null;
+      this.plan7Days = null;
+      this.reportGenerated = false;
+      this.selectedService = null;
     },
 
     // 完全重置（重新开始）
     reset() {
-      this.currentStep = 1
-      this.selectedPosition = {}
-      this.resumeType = null
-      this.resumeId = null
-      this.resumeText = ''
-      this.resetInterview()
+      this.currentStep = 1;
+      this.selectedPosition = {};
+      this.resumeType = null;
+      this.resumeId = null;
+      this.resumeText = '';
+      this.resetInterview();
     },
   },
 
   persist: true,
-})
+});

@@ -4,5 +4,5 @@
 export const getMockInterviewCountAPI = ($api) => {
   return $api('/admin/interview-count', {
     method: 'GET',
-  })
-}
+  });
+};

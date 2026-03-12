@@ -1,4 +1,4 @@
-import { createConfigForNuxt } from '@nuxt/eslint-config'
+import { createConfigForNuxt } from '@nuxt/eslint-config';
 
 export default createConfigForNuxt({
   features: {
@@ -30,5 +30,6 @@ export default createConfigForNuxt({
     '@stylistic/no-tabs': 'off',
     'no-unused-vars': 'warn',
     '@stylistic/no-mixed-spaces-and-tabs': 'off',
+    '@stylistic/semi': ['error', 'always'],
   },
-})
+});

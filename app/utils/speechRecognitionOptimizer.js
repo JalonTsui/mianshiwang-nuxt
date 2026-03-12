@@ -42,7 +42,7 @@ const FILLER_WORDS = {
   就是说: '',
   然后呢: '然后',
   就是: '',
-}
+};
 
 /**
  * 数字识别优化
@@ -74,7 +74,7 @@ const NUMBER_MAPPINGS = {
   第八: '第8',
   第九: '第9',
   第十: '第10',
-}
+};
 
 /**
  * 编程和技术词汇识别
@@ -140,7 +140,7 @@ const TECH_VOCABULARY = {
   塞欧: 'SEO',
   思迪开: 'SDK',
   艾派爱: 'API',
-}
+};
 
 /**
  * 面试常用词汇
@@ -174,7 +174,7 @@ const INTERVIEW_VOCABULARY = {
   比如说: '比如',
   举个例子: '举例来说',
   也就是说: '即',
-}
+};
 
 /**
  * 同音字/近音字纠错词典
@@ -214,7 +214,7 @@ const HOMOPHONE_CORRECTIONS = {
   蛇记搞: '设计稿',
   颜色: '颜色',
   眼色: '颜色',
-}
+};
 
 /**
  * 标点符号规则
@@ -241,19 +241,19 @@ const PUNCTUATION_RULES = {
     '同时', '而且', '并且', '因为', '所以',
     '如果', '那么', '虽然', '不过', '还有',
   ],
-}
+};
 
 // ==================== 核心优化器类 ====================
 
 export class SpeechRecognitionOptimizer {
   constructor(options = {}) {
-    this.context = options.context || 'general' // 上下文类型：interview, general, tech 等
-    this.profession = options.profession || 'general' // 职业类型：programmer, designer, pm 等
-    this.history = [] // 历史文本，用于上下文分析
-    this.maxHistoryLength = options.maxHistoryLength || 10 // 最大历史记录数
+    this.context = options.context || 'general'; // 上下文类型：interview, general, tech 等
+    this.profession = options.profession || 'general'; // 职业类型：programmer, designer, pm 等
+    this.history = []; // 历史文本，用于上下文分析
+    this.maxHistoryLength = options.maxHistoryLength || 10; // 最大历史记录数
 
     // 合并词典
-    this.vocabulary = this._buildVocabulary()
+    this.vocabulary = this._buildVocabulary();
   }
 
   /**
@@ -266,29 +266,29 @@ export class SpeechRecognitionOptimizer {
       ...TECH_VOCABULARY,
       ...INTERVIEW_VOCABULARY,
       ...HOMOPHONE_CORRECTIONS,
-    }
+    };
 
     // 根据职业类型添加专业词汇
     if (this.profession === 'programmer') {
       return {
         ...base,
         ...this._getProgrammerVocabulary(),
-      }
+      };
     }
     else if (this.profession === 'designer') {
       return {
         ...base,
         ...this._getDesignerVocabulary(),
-      }
+      };
     }
     else if (this.profession === 'pm') {
       return {
         ...base,
         ...this._getPMVocabulary(),
-      }
+      };
     }
 
-    return base
+    return base;
   }
 
   /**
@@ -308,7 +308,7 @@ export class SpeechRecognitionOptimizer {
       队列: '队列',
       中间件: '中间件',
       框架: '框架',
-    }
+    };
   }
 
   /**
@@ -326,7 +326,7 @@ export class SpeechRecognitionOptimizer {
       排版: '排版',
       图标: '图标',
       界面: '界面',
-    }
+    };
   }
 
   /**
@@ -344,7 +344,7 @@ export class SpeechRecognitionOptimizer {
       版本: '版本',
       路线图: '路线图',
       优先级: '优先级',
-    }
+    };
   }
 
   /**
@@ -354,37 +354,37 @@ export class SpeechRecognitionOptimizer {
    * @returns {string} 优化后的文本
    */
   optimize(text, options = {}) {
-    if (!text || typeof text !== 'string') return ''
+    if (!text || typeof text !== 'string') return '';
 
-    let processed = text
+    let processed = text;
 
     // 1. 基础清理
-    processed = this._basicClean(processed)
+    processed = this._basicClean(processed);
 
     // 2. 移除口语化词汇
-    processed = this._removeFillerWords(processed)
+    processed = this._removeFillerWords(processed);
 
     // 3. 同音字纠错
-    processed = this._correctHomophones(processed)
+    processed = this._correctHomophones(processed);
 
     // 4. 技术词汇识别和替换
-    processed = this._replaceTechTerms(processed)
+    processed = this._replaceTechTerms(processed);
 
     // 5. 上下文感知优化
-    processed = this._contextAwareOptimize(processed)
+    processed = this._contextAwareOptimize(processed);
 
     // 6. 智能标点符号（如果启用）
     if (options.addPunctuation !== false) {
-      processed = this._addSmartPunctuation(processed, options.timeSinceLastFinal)
+      processed = this._addSmartPunctuation(processed, options.timeSinceLastFinal);
     }
 
     // 7. 后处理清理
-    processed = this._finalClean(processed)
+    processed = this._finalClean(processed);
 
     // 8. 更新历史记录
-    this._updateHistory(processed)
+    this._updateHistory(processed);
 
-    return processed
+    return processed;
   }
 
   /**
@@ -394,25 +394,25 @@ export class SpeechRecognitionOptimizer {
     return text
       .trim()
       .replace(/\s+/g, '') // 移除空格（中文不需要空格）
-      .replace(/[\r\n]+/g, '') // 移除换行
+      .replace(/[\r\n]+/g, ''); // 移除换行
   }
 
   /**
    * 移除口语化词汇
    */
   _removeFillerWords(text) {
-    let result = text
+    let result = text;
 
     // 按长度排序，先替换长的词（避免部分匹配问题）
     const sortedFillers = Object.entries(FILLER_WORDS)
-      .sort((a, b) => b[0].length - a[0].length)
+      .sort((a, b) => b[0].length - a[0].length);
 
     for (const [filler, replacement] of sortedFillers) {
-      const regex = new RegExp(filler, 'g')
-      result = result.replace(regex, replacement)
+      const regex = new RegExp(filler, 'g');
+      result = result.replace(regex, replacement);
     }
 
-    return result
+    return result;
   }
 
   /**
@@ -420,37 +420,37 @@ export class SpeechRecognitionOptimizer {
    * 使用更智能的匹配算法，考虑上下文
    */
   _correctHomophones(text) {
-    let result = text
+    let result = text;
 
     // 按长度排序，优先匹配长的短语
     const sortedCorrections = Object.entries(HOMOPHONE_CORRECTIONS)
-      .sort((a, b) => b[0].length - a[0].length)
+      .sort((a, b) => b[0].length - a[0].length);
 
     for (const [wrong, correct] of sortedCorrections) {
       // 使用全局替换
-      const regex = new RegExp(wrong, 'g')
-      result = result.replace(regex, correct)
+      const regex = new RegExp(wrong, 'g');
+      result = result.replace(regex, correct);
     }
 
-    return result
+    return result;
   }
 
   /**
    * 技术词汇识别和替换
    */
   _replaceTechTerms(text) {
-    let result = text
+    let result = text;
 
     // 按长度排序，优先匹配长的词汇
     const sortedTerms = Object.entries(TECH_VOCABULARY)
-      .sort((a, b) => b[0].length - a[0].length)
+      .sort((a, b) => b[0].length - a[0].length);
 
     for (const [spoken, written] of sortedTerms) {
-      const regex = new RegExp(spoken, 'gi')
-      result = result.replace(regex, written)
+      const regex = new RegExp(spoken, 'gi');
+      result = result.replace(regex, written);
     }
 
-    return result
+    return result;
   }
 
   /**
@@ -458,18 +458,18 @@ export class SpeechRecognitionOptimizer {
    * 基于历史文本进行智能优化
    */
   _contextAwareOptimize(text) {
-    let result = text
+    let result = text;
 
     // 1. 代词还原
-    result = this._resolvePronoun(result)
+    result = this._resolvePronoun(result);
 
     // 2. 重复词消除
-    result = this._removeRepetition(result)
+    result = this._removeRepetition(result);
 
     // 3. 语义连贯性优化
-    result = this._improveCoherence(result)
+    result = this._improveCoherence(result);
 
-    return result
+    return result;
   }
 
   /**
@@ -478,26 +478,26 @@ export class SpeechRecognitionOptimizer {
    */
   _resolvePronoun(text) {
     // 简化实现：检测指代词
-    const pronouns = ['它', '这个', '那个', '这', '那']
+    const pronouns = ['它', '这个', '那个', '这', '那'];
 
     // 如果文本以代词开头，且历史记录中有明确的主语
     for (const pronoun of pronouns) {
       if (text.startsWith(pronoun) && this.history.length > 0) {
-        const lastText = this.history[this.history.length - 1]
+        const lastText = this.history[this.history.length - 1];
 
         // 提取上文的技术术语作为可能的指代对象
-        const techTerms = Object.values(TECH_VOCABULARY)
+        const techTerms = Object.values(TECH_VOCABULARY);
         for (const term of techTerms) {
           if (lastText.includes(term)) {
             // 找到可能的指代对象，但不自动替换（避免错误）
             // 这里可以添加更复杂的逻辑
-            break
+            break;
           }
         }
       }
     }
 
-    return text
+    return text;
   }
 
   /**
@@ -505,26 +505,26 @@ export class SpeechRecognitionOptimizer {
    */
   _removeRepetition(text) {
     // 移除连续重复的字或词
-    let result = text
+    let result = text;
 
     // 移除连续重复的单字
-    result = result.replace(/(.)\1{2,}/g, '$1')
+    result = result.replace(/(.)\1{2,}/g, '$1');
 
     // 移除连续重复的双字词
-    result = result.replace(/(.{2})\1+/g, '$1')
+    result = result.replace(/(.{2})\1+/g, '$1');
 
-    return result
+    return result;
   }
 
   /**
    * 改善语义连贯性
    */
   _improveCoherence(text) {
-    let result = text
+    let result = text;
 
     // 添加合适的连接词（如果上下文需要）
     if (this.history.length > 0) {
-      const lastText = this.history[this.history.length - 1]
+      const lastText = this.history[this.history.length - 1];
 
       // 如果前一句以问号结尾，当前句可能是回答
       if (lastText.endsWith('？') || lastText.endsWith('?')) {
@@ -532,7 +532,7 @@ export class SpeechRecognitionOptimizer {
       }
     }
 
-    return result
+    return result;
   }
 
   /**
@@ -541,51 +541,51 @@ export class SpeechRecognitionOptimizer {
    * @param {number} timeSinceLastFinal - 距离上次final结果的时间（毫秒）
    */
   _addSmartPunctuation(text, timeSinceLastFinal = 0) {
-    if (!text) return text
+    if (!text) return text;
 
     // 如果已经有标点符号，直接返回
     if (/[。！？，、；：]$/.test(text)) {
-      return text
+      return text;
     }
 
     // 1. 检查是否是问句
     const isQuestion = PUNCTUATION_RULES.questionMarkers.some(marker =>
       text.includes(marker),
-    )
+    );
 
     if (isQuestion) {
-      return text + '？'
+      return text + '？';
     }
 
     // 2. 检查是否是句子结尾
     const isEnd = PUNCTUATION_RULES.endMarkers.some(marker =>
       text.endsWith(marker),
-    )
+    );
 
     // 3. 根据停顿时间决定标点
     if (timeSinceLastFinal > 1500) {
       // 长时间停顿，可能是句子结束
-      return text + '。'
+      return text + '。';
     }
     else if (timeSinceLastFinal > 800) {
       // 中等停顿，添加逗号
-      return text + '，'
+      return text + '，';
     }
     else if (isEnd) {
       // 句子结束标志词，添加句号
-      return text + '。'
+      return text + '。';
     }
 
     // 4. 检查是否包含连接词，需要逗号
     const needsComma = PUNCTUATION_RULES.commaMarkers.some(marker =>
       text.startsWith(marker),
-    )
+    );
 
     if (needsComma && this.history.length > 0) {
-      return text + '，'
+      return text + '，';
     }
 
-    return text
+    return text;
   }
 
   /**
@@ -597,7 +597,7 @@ export class SpeechRecognitionOptimizer {
       .replace(/([。！？，、；：])\1+/g, '$1') // 移除重复标点
       .replace(/，([。！？])/g, '$1') // 修正 "，。" → "。"
       .replace(/([。！？])，/g, '$1') // 修正 "。，" → "。"
-      .trim()
+      .trim();
   }
 
   /**
@@ -605,11 +605,11 @@ export class SpeechRecognitionOptimizer {
    */
   _updateHistory(text) {
     if (text) {
-      this.history.push(text)
+      this.history.push(text);
 
       // 限制历史记录长度
       if (this.history.length > this.maxHistoryLength) {
-        this.history.shift()
+        this.history.shift();
       }
     }
   }
@@ -618,14 +618,14 @@ export class SpeechRecognitionOptimizer {
    * 清除历史记录
    */
   clearHistory() {
-    this.history = []
+    this.history = [];
   }
 
   /**
    * 获取历史记录
    */
   getHistory() {
-    return [...this.history]
+    return [...this.history];
   }
 
   /**
@@ -634,22 +634,22 @@ export class SpeechRecognitionOptimizer {
    * @returns {Array<string>} 优化后的文本数组
    */
   optimizeBatch(texts) {
-    return texts.map(text => this.optimize(text))
+    return texts.map(text => this.optimize(text));
   }
 
   /**
    * 设置职业类型
    */
   setProfession(profession) {
-    this.profession = profession
-    this.vocabulary = this._buildVocabulary()
+    this.profession = profession;
+    this.vocabulary = this._buildVocabulary();
   }
 
   /**
    * 设置上下文类型
    */
   setContext(context) {
-    this.context = context
+    this.context = context;
   }
 
   /**
@@ -660,7 +660,7 @@ export class SpeechRecognitionOptimizer {
     this.vocabulary = {
       ...this.vocabulary,
       ...customDict,
-    }
+    };
   }
 }
 
@@ -669,13 +669,13 @@ export class SpeechRecognitionOptimizer {
 /**
  * 创建优化器实例（单例模式）
  */
-let defaultOptimizer = null
+let defaultOptimizer = null;
 
 export function getDefaultOptimizer(options = {}) {
   if (!defaultOptimizer) {
-    defaultOptimizer = new SpeechRecognitionOptimizer(options)
+    defaultOptimizer = new SpeechRecognitionOptimizer(options);
   }
-  return defaultOptimizer
+  return defaultOptimizer;
 }
 
 /**
@@ -685,8 +685,8 @@ export function getDefaultOptimizer(options = {}) {
  * @returns {string} 优化后的文本
  */
 export function optimizeText(text, options = {}) {
-  const optimizer = getDefaultOptimizer()
-  return optimizer.optimize(text, options)
+  const optimizer = getDefaultOptimizer();
+  return optimizer.optimize(text, options);
 }
 
 /**
@@ -696,27 +696,27 @@ export function optimizeText(text, options = {}) {
  * @returns {string} 添加标点后的文本
  */
 export function addSmartPunctuation(text, timeSinceLastFinal = 0) {
-  if (!text) return text
-  if (/[。！？，、；：]$/.test(text)) return text
+  if (!text) return text;
+  if (/[。！？，、；：]$/.test(text)) return text;
 
   // 检查是否是问句
   const isQuestion = PUNCTUATION_RULES.questionMarkers.some(marker =>
     text.includes(marker),
-  )
+  );
 
   if (isQuestion) {
-    return text + '？'
+    return text + '？';
   }
 
   // 根据停顿时间决定
   if (timeSinceLastFinal > 1500) {
-    return text + '。'
+    return text + '。';
   }
   else if (timeSinceLastFinal > 800) {
-    return text + '，'
+    return text + '，';
   }
 
-  return text
+  return text;
 }
 
 /**
@@ -725,12 +725,12 @@ export function addSmartPunctuation(text, timeSinceLastFinal = 0) {
  * @returns {string} 处理后的文本
  */
 export function postProcessText(text) {
-  if (!text) return ''
+  if (!text) return '';
 
   return text
     .trim()
     .replace(/\s+/g, '')
-    .replace(/([。！？，])\1+/g, '$1')
+    .replace(/([。！？，])\1+/g, '$1');
 }
 
 // ==================== 导出 ====================
@@ -743,7 +743,7 @@ export {
   NUMBER_MAPPINGS,
   HOMOPHONE_CORRECTIONS,
   PUNCTUATION_RULES,
-}
+};
 
 export default {
   SpeechRecognitionOptimizer,
@@ -756,4 +756,4 @@ export default {
   INTERVIEW_VOCABULARY,
   FILLER_WORDS,
   NUMBER_MAPPINGS,
-}
+};

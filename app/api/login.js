@@ -5,8 +5,8 @@
 export const generateWechatQRCodeAPI = ($api) => {
   return $api('/wechat/qrcode', {
     method: 'post',
-  })
-}
+  });
+};
 
 /**
  * 检查微信扫码状态
@@ -16,12 +16,12 @@ export const generateWechatQRCodeAPI = ($api) => {
 export const checkWechatQRCodeStatusAPI = ($api, qrCodeId) => {
   return $api(`/wechat/check-qr-status?id=${qrCodeId}`, {
     method: 'GET',
-  })
-}
+  });
+};
 
 /**
  * 本地测试登录接口
  */
 export const testLogin = ($api) => {
-  return $api('/wechat/test-login')
-}
+  return $api('/wechat/test-login');
+};

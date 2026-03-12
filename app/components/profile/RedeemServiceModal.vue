@@ -256,35 +256,35 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
-import { useUserStore } from '@/stores/user'
-import { serviceHighlights, SERVICE_TAGS, REDEEM_COST } from '@/constants/vip'
-import { exchangePackageAPI } from '@/api/interview'
+import { ref, computed } from 'vue';
+import { useUserStore } from '@/stores/user';
+import { serviceHighlights, SERVICE_TAGS, REDEEM_COST } from '@/constants/vip';
+import { exchangePackageAPI } from '@/api/interview';
 
 const props = defineProps({
   modelValue: {
     type: Boolean,
     default: false,
   },
-})
+});
 
 const emit = defineEmits([
   'update:modelValue',
   'redeem-success',
   'go-to-recharge',
-])
+]);
 
-const { $api } = useNuxtApp()
+const { $api } = useNuxtApp();
 
-const userStore = useUserStore()
+const userStore = useUserStore();
 
 const isOpen = computed({
   get: () => props.modelValue,
   set: value => emit('update:modelValue', value),
-})
+});
 
-const selectedService = ref(null)
-const isRedeeming = ref(false)
+const selectedService = ref(null);
+const isRedeeming = ref(false);
 
 // 服务配置
 const services = [
@@ -327,21 +327,21 @@ const services = [
     activeIconClass: 'text-purple-700',
     badgeClass: 'bg-purple-100 text-purple-700',
   },
-]
+];
 
 const handleCancel = () => {
-  isOpen.value = false
-  selectedService.value = null
-}
+  isOpen.value = false;
+  selectedService.value = null;
+};
 
 const handleRedeem = async () => {
-  if (!selectedService.value) return
-  if ((userStore.userInfo?.wwCoinBalance || 0) < REDEEM_COST) return
+  if (!selectedService.value) return;
+  if ((userStore.userInfo?.wwCoinBalance || 0) < REDEEM_COST) return;
 
   // 对接兑换接口
   const { success } = await exchangePackageAPI($api, {
     packageType: selectedService.value,
-  })
+  });
 
   if (success) {
     // 触发兑换事件，由父组件处理实际的兑换逻辑
@@ -350,19 +350,19 @@ const handleRedeem = async () => {
         service => service.id === selectedService.value,
       )?.title,
       cost: REDEEM_COST,
-    })
+    });
   }
   else {
     toast.add({
       title: '哎呀，出错了...',
       description: '请稍等一会再试试哦～',
       color: 'error',
-    })
+    });
   }
-}
+};
 
 const handleGoToRecharge = () => {
-  isOpen.value = false
-  emit('go-to-recharge')
-}
+  isOpen.value = false;
+  emit('go-to-recharge');
+};
 </script>

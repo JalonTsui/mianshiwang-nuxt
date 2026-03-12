@@ -89,7 +89,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 
 defineProps({
   currentProgressStep: {
@@ -100,31 +100,31 @@ defineProps({
     type: Array,
     required: true,
   },
-})
+});
 
 // 计时逻辑
-const elapsedSeconds = ref(0)
-let timer = null
+const elapsedSeconds = ref(0);
+let timer = null;
 
 const formattedElapsedTime = computed(() => {
-  const m = Math.floor(elapsedSeconds.value / 60)
-  const s = elapsedSeconds.value % 60
-  return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`
-})
+  const m = Math.floor(elapsedSeconds.value / 60);
+  const s = elapsedSeconds.value % 60;
+  return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+});
 
 onMounted(() => {
   timer = setInterval(() => {
-    elapsedSeconds.value++
-  }, 1000)
-})
+    elapsedSeconds.value++;
+  }, 1000);
+});
 
 onUnmounted(() => {
-  if (timer) clearInterval(timer)
-})
+  if (timer) clearInterval(timer);
+});
 
-const progressStepsContainer = ref(null)
+const progressStepsContainer = ref(null);
 
 defineExpose({
   progressStepsContainer,
-})
+});
 </script>

@@ -185,16 +185,16 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { useInterviewStore } from '@/stores/interview'
-import { navigateTo, useRoute, useToast } from '#imports'
-import { SERVICE_TAGS } from '@/constants/vip'
-import { useGlobalModal } from '@/composables/useGlobalModal'
+import { ref } from 'vue';
+import { useInterviewStore } from '@/stores/interview';
+import { navigateTo, useRoute, useToast } from '#imports';
+import { SERVICE_TAGS } from '@/constants/vip';
+import { useGlobalModal } from '@/composables/useGlobalModal';
 
-const globalModal = useGlobalModal()
-const interviewStore = useInterviewStore()
-const route = useRoute()
-const toast = useToast()
+const globalModal = useGlobalModal();
+const interviewStore = useInterviewStore();
+const route = useRoute();
+const toast = useToast();
 
 const steps = [
   {
@@ -212,28 +212,28 @@ const steps = [
     title: '查看分析报告',
     summary: '多维度评估与提升计划',
   },
-]
+];
 
 const toggleSidebar = () => {
-  interviewStore.isSidebarOpen = !interviewStore.isSidebarOpen
-}
+  interviewStore.isSidebarOpen = !interviewStore.isSidebarOpen;
+};
 
 /**
  * 是否允许点击
  */
 const isAllowClick = (step) => {
   if (isHistory.value) {
-    return false
+    return false;
   }
-  return step.id <= interviewStore.currentStep
-}
+  return step.id <= interviewStore.currentStep;
+};
 
 /**
  * 判断是否处于 押题进度条环节
  */
 const isProgressing = computed(() => {
-  return route.query.step === 'progress'
-})
+  return route.query.step === 'progress';
+});
 
 /**
  * 判断是否处于 面试中
@@ -243,15 +243,15 @@ const isInterviewing = computed(() => {
     route.query.step === 'interview'
     && route.query.resultId
     && interviewStore.interviewStatus !== 'ended'
-  )
-})
+  );
+});
 
 /**
  * 判断是否处于历史记录中
  */
 const isHistory = computed(() => {
-  return route.query.history
-})
+  return route.query.history;
+});
 
 /**
  * 处理步骤点击事件
@@ -263,7 +263,7 @@ const isHistory = computed(() => {
  */
 const handleStepClick = (stepId) => {
   if (isHistory.value) {
-    return
+    return;
   }
 
   // 当前处于押题进度条环节，不允许点击步骤
@@ -273,8 +273,8 @@ const handleStepClick = (stepId) => {
       description: '这时跳转会导致白白浪费一次押题机会哦～～',
       color: 'warning',
       icon: 'i-heroicons-lock-closed',
-    })
-    return
+    });
+    return;
   }
 
   // 如果是在面试中，那么需要给用户提示，先结束面试
@@ -284,8 +284,8 @@ const handleStepClick = (stepId) => {
       description: '注意：中途结束面试，会导致消费一次面试机会哦～～',
       color: 'warning',
       icon: 'i-heroicons-lock-closed',
-    })
-    return
+    });
+    return;
   }
 
   // 禁止点击未解锁的步骤
@@ -295,20 +295,20 @@ const handleStepClick = (stepId) => {
       description: '先把当前的步骤做完呗～',
       color: 'warning',
       icon: 'i-heroicons-lock-closed',
-    })
-    return
+    });
+    return;
   }
 
   // Step 1: 返回开始页面
   if (stepId === 1) {
-    navigateTo('/interview/start')
-    return
+    navigateTo('/interview/start');
+    return;
   }
 
   // Step 2: 根据服务类型跳转
   if (stepId === 2) {
-    const resultId = route.query.resultId
-    const queryString = resultId ? `?resultId=${resultId}` : ''
+    const resultId = route.query.resultId;
+    const queryString = resultId ? `?resultId=${resultId}` : '';
     const serviceRouteMap = {
       [SERVICE_TAGS.SPECIAL]: `/interview?serviceType=special${
         queryString ? '&' + queryString.slice(1) : ''
@@ -319,25 +319,25 @@ const handleStepClick = (stepId) => {
       [SERVICE_TAGS.BEHAVIOR]: `/interview?serviceType=behavior${
         queryString ? '&' + queryString.slice(1) : ''
       }`,
-    }
+    };
 
-    const targetPath = serviceRouteMap[interviewStore.selectedService]
+    const targetPath = serviceRouteMap[interviewStore.selectedService];
 
     if (!targetPath) {
       toast.add({
         title: '未选择服务',
         description: '请先在第一步选择服务类型',
         color: 'warning',
-      })
-      navigateTo('/interview/start')
-      return
+      });
+      navigateTo('/interview/start');
+      return;
     }
 
     // 避免重复跳转到当前页面
     if (route.path !== targetPath) {
-      navigateTo(targetPath)
+      navigateTo(targetPath);
     }
-    return
+    return;
   }
 
   // Step 3: 跳转到报告页面
@@ -349,17 +349,17 @@ const handleStepClick = (stepId) => {
         description: '请先完成面试以生成报告',
         color: 'warning',
         icon: 'i-heroicons-document-text',
-      })
-      return
+      });
+      return;
     }
 
     // 避免重复跳转到当前页面
     if (route.path !== '/interview/report') {
-      navigateTo('/interview/report')
+      navigateTo('/interview/report');
     }
-    return
+    return;
   }
-}
+};
 </script>
 
 <style scoped>

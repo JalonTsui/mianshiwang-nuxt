@@ -1,6 +1,6 @@
-import { defineStore } from 'pinia'
-import { navigateTo } from '#app'
-import { MAX_RESUME_COUNT } from '@/constants'
+import { defineStore } from 'pinia';
+import { navigateTo } from '#app';
+import { MAX_RESUME_COUNT } from '@/constants';
 
 export const useUserStore = defineStore('user', {
   state: () => ({
@@ -44,42 +44,42 @@ export const useUserStore = defineStore('user', {
   actions: {
     // 登出
     logout() {
-      this.isLogin = false
-      this.token = ''
-      this.userInfo = {}
-      this.resumes = []
+      this.isLogin = false;
+      this.token = '';
+      this.userInfo = {};
+      this.resumes = [];
       // navigateTo('/login')
     },
     // 更新用户信息
     updateUserInfo(userInfo) {
-      this.userInfo = { ...this.userInfo, ...userInfo }
+      this.userInfo = { ...this.userInfo, ...userInfo };
     },
     // 更新旺旺币余额
     updateWalletBalance(balance) {
-      this.wallet.balance = balance
+      this.wallet.balance = balance;
     },
     // 添加充值记录
     addRechargeRecord(record) {
-      this.wallet.rechargeRecords.unshift(record)
+      this.wallet.rechargeRecords.unshift(record);
     },
     // 添加消费记录
     addConsumptionRecord(record) {
-      this.wallet.consumptionRecords.unshift(record)
+      this.wallet.consumptionRecords.unshift(record);
     },
     // 添加简历
     addResume(resume) {
       if (this.resumes.length < 5) {
-        this.resumes.push(resume)
+        this.resumes.push(resume);
       }
     },
     // 删除简历
     removeResume(index) {
-      this.resumes.splice(index, 1)
+      this.resumes.splice(index, 1);
     },
     // 更新简历列表（用于拖拽排序）
     updateResumes(resumes) {
-      this.resumes = resumes
+      this.resumes = resumes;
     },
   },
   persist: true,
-})
+});

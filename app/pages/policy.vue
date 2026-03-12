@@ -54,13 +54,13 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import { useHead } from '#imports'
+import { computed } from 'vue';
+import { useHead } from '#imports';
 
-const lastUpdated = computed(() => '2025 年 11 月 18 日')
+const lastUpdated = computed(() => '2025 年 11 月 18 日');
 
 useHead({
   title: '隐私政策 - 面试汪',
   meta: [{ name: 'description', content: '面试汪平台隐私政策全文' }],
-})
+});
 </script>

@@ -55,31 +55,31 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import { useUIStore } from '@/stores/ui'
-import { navigateTo } from '#app'
+import { computed } from 'vue';
+import { useUIStore } from '@/stores/ui';
+import { navigateTo } from '#app';
 
-const uiStore = useUIStore()
+const uiStore = useUIStore();
 
 const isOpen = computed({
   get: () => uiStore.authPromptOpen,
   set: (value) => {
     if (!value) {
-      uiStore.hideAuthPrompt()
+      uiStore.hideAuthPrompt();
     }
   },
-})
+});
 
 const handleLogin = () => {
-  const redirectPath = uiStore.authRedirectPath
-  uiStore.hideAuthPrompt()
+  const redirectPath = uiStore.authRedirectPath;
+  uiStore.hideAuthPrompt();
   navigateTo({
     path: '/login',
     query: { redirect: redirectPath },
-  })
-}
+  });
+};
 
 const handleCancel = () => {
-  uiStore.hideAuthPrompt()
-}
+  uiStore.hideAuthPrompt();
+};
 </script>

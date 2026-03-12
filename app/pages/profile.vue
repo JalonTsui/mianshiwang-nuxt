@@ -484,37 +484,37 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
-import { serviceHighlights } from '@/constants/vip'
-import { useUserStore } from '@/stores/user'
-import { useToast } from '#imports'
-import EditProfileModal from '@/components/profile/EditProfileModal.vue'
-import UploadResumeModal from '@/components/profile/UploadResumeModal.vue'
-import ResumeList from '@/components/profile/ResumeList.vue'
-import RechargeModal from '@/components/profile/RechargeModal.vue'
-import RedeemServiceModal from '@/components/profile/RedeemServiceModal.vue'
-import { getResumeListAPI } from '@/api/resume'
+import { computed, ref } from 'vue';
+import { serviceHighlights } from '@/constants/vip';
+import { useUserStore } from '@/stores/user';
+import { useToast } from '#imports';
+import EditProfileModal from '@/components/profile/EditProfileModal.vue';
+import UploadResumeModal from '@/components/profile/UploadResumeModal.vue';
+import ResumeList from '@/components/profile/ResumeList.vue';
+import RechargeModal from '@/components/profile/RechargeModal.vue';
+import RedeemServiceModal from '@/components/profile/RedeemServiceModal.vue';
+import { getResumeListAPI } from '@/api/resume';
 import {
   getUserInfoAPI,
   getPaymentRecordsAPI,
   getConsumptionRecordsAPI,
-} from '@/api/user'
-import dayjs from 'dayjs'
-import { MAX_RESUME_COUNT } from '@/constants'
+} from '@/api/user';
+import dayjs from 'dayjs';
+import { MAX_RESUME_COUNT } from '@/constants';
 
 definePageMeta({
   requiresAuth: true,
   middleware: 'auth',
-})
+});
 
 useHead({
   title: '个人中心 - 面试汪',
-})
+});
 
 useSeoMeta({
   title: '个人中心 - 面试汪',
   description: '管理您的个人信息、旺旺币和简历',
-})
+});
 
 // onMounted(() => {
 // 	const tab = route.query.tab
@@ -523,72 +523,72 @@ useSeoMeta({
 // 	}
 // })
 
-const userStore = useUserStore()
-const toast = useToast()
-const { $api } = useNuxtApp()
+const userStore = useUserStore();
+const toast = useToast();
+const { $api } = useNuxtApp();
 
-const editProfileModal = ref(false)
-const isUploadResumeModalVisible = ref(false)
-const rechargeModal = ref(false)
-const redeemServiceModal = ref(false)
-const activeRecordTab = ref('recharge')
+const editProfileModal = ref(false);
+const isUploadResumeModalVisible = ref(false);
+const rechargeModal = ref(false);
+const redeemServiceModal = ref(false);
+const activeRecordTab = ref('recharge');
 
 /**
  * 获取用户信息
  */
 const initUserInfo = async () => {
-  userStore.userInfo = await getUserInfoAPI($api)
-}
-initUserInfo()
+  userStore.userInfo = await getUserInfoAPI($api);
+};
+initUserInfo();
 
 // 格式化日期
 const formatDate = (date) => {
-  if (!date) return ''
-  return dayjs(date).format('YYYY-MM-DD HH:mm')
-}
+  if (!date) return '';
+  return dayjs(date).format('YYYY-MM-DD HH:mm');
+};
 
 // 处理个人信息更新
 const handleProfileUpdate = async (updatedInfo) => {
   try {
-    userStore.updateUserInfo(updatedInfo)
+    userStore.updateUserInfo(updatedInfo);
     toast.add({
       title: '更新成功',
       color: 'success',
-    })
-    editProfileModal.value = false
+    });
+    editProfileModal.value = false;
   }
   catch (error) {
     toast.add({
       title: '更新失败',
       description: error.message,
       color: 'error',
-    })
+    });
   }
-}
+};
 
 // 简历上传成功之后的回调
 const handleResumeUploaded = async () => {
-  const res = await getResumeListAPI($api)
+  const res = await getResumeListAPI($api);
 
-  userStore.resumes = res || []
-}
+  userStore.resumes = res || [];
+};
 
 // 处理简历删除
 const handleResumeDelete = (index) => {
-  userStore.removeResume(index)
+  userStore.removeResume(index);
   toast.add({
     title: '删除成功',
     color: 'success',
-  })
-}
+  });
+};
 
 /**
  * 处理充值
  */
 const handleRecharge = async () => {
-  initUserInfo()
-  getPaymentRecords()
-}
+  initUserInfo();
+  getPaymentRecords();
+};
 
 /**
  * 处理旺旺币兑换服务
@@ -599,33 +599,33 @@ const handleRedeemSuccess = (data) => {
     title: '兑换成功',
     description: `已成功兑换 ${data.serviceType}，消耗 ${data.cost} 旺旺币`,
     color: 'success',
-  })
-  redeemServiceModal.value = false
+  });
+  redeemServiceModal.value = false;
   // 刷新用户信息
-  initUserInfo()
+  initUserInfo();
   // 获取充值记录
-  getPaymentRecords()
-}
+  getPaymentRecords();
+};
 
 /**
  * 从兑换弹窗跳转到充值
  */
 const handleGoToRecharge = () => {
-  rechargeModal.value = true
-}
+  rechargeModal.value = true;
+};
 
 /**
  * 获取充值与消费记录
  */
-const paymentRecords = ref([])
-const consumptionRecords = ref([])
+const paymentRecords = ref([]);
+const consumptionRecords = ref([]);
 const displayedRecords = computed(() =>
   activeRecordTab.value === 'recharge'
     ? paymentRecords.value
     : consumptionRecords.value,
-)
+);
 const recordMeta = computed(() => {
-  const isRecharge = activeRecordTab.value === 'recharge'
+  const isRecharge = activeRecordTab.value === 'recharge';
   return {
     emptyText: isRecharge ? '暂无充值记录' : '暂无消费记录',
     defaultTitle: isRecharge ? '充值' : '消费',
@@ -633,38 +633,38 @@ const recordMeta = computed(() => {
     amountPrefix: isRecharge ? '+' : '-',
     showTypeTag: !isRecharge,
     typeLabel: isRecharge ? '' : '消费',
-  }
-})
+  };
+});
 
 /**
  * 获取充值记录
  */
 const getPaymentRecords = async () => {
   try {
-    const res = await getPaymentRecordsAPI($api)
-    paymentRecords.value = Array.isArray(res) ? res : []
+    const res = await getPaymentRecordsAPI($api);
+    paymentRecords.value = Array.isArray(res) ? res : [];
   }
   catch (error) {
-    paymentRecords.value = []
-    console.error('获取充值记录失败', error)
+    paymentRecords.value = [];
+    console.error('获取充值记录失败', error);
   }
-}
-getPaymentRecords()
+};
+getPaymentRecords();
 
 /**
  * 获取消费记录
  */
 const getConsumptionRecords = async () => {
   try {
-    const res = await getConsumptionRecordsAPI($api)
-    consumptionRecords.value = res.records
+    const res = await getConsumptionRecordsAPI($api);
+    consumptionRecords.value = res.records;
   }
   catch (error) {
-    consumptionRecords.value = []
-    console.error('获取消费记录失败', error)
+    consumptionRecords.value = [];
+    console.error('获取消费记录失败', error);
   }
-}
-getConsumptionRecords()
+};
+getConsumptionRecords();
 </script>
 
 <style scoped></style>

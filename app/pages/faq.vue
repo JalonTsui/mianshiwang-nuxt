@@ -148,12 +148,12 @@
 </template>
 
 <script setup>
-import { SEO } from '@/constants/seo'
-import { useHead } from 'nuxt/app'
-import { ref, computed } from 'vue'
+import { SEO } from '@/constants/seo';
+import { useHead } from 'nuxt/app';
+import { ref, computed } from 'vue';
 
-const searchQuery = ref('')
-const activeCategory = ref('all')
+const searchQuery = ref('');
+const activeCategory = ref('all');
 
 const categories = [
   { key: 'all', label: '全部' },
@@ -162,7 +162,7 @@ const categories = [
   { key: 'features', label: '功能特性' },
   { key: 'pricing', label: '价格与订阅' },
   { key: 'security', label: '隐私与安全' },
-]
+];
 
 const faqs = [
   {
@@ -385,29 +385,29 @@ const faqs = [
 如果超过 5 分钟仍未生成，请刷新页面或联系客服。通常情况下，报告都是即时生成的。`,
     defaultOpen: false,
   },
-]
+];
 
 // 过滤 FAQ
 const filteredFaqs = computed(() => {
-  let result = faqs
+  let result = faqs;
 
   // 按分类过滤
   if (activeCategory.value !== 'all') {
-    result = result.filter(item => item.category === activeCategory.value)
+    result = result.filter(item => item.category === activeCategory.value);
   }
 
   // 按搜索关键词过滤
   if (searchQuery.value.trim()) {
-    const query = searchQuery.value.toLowerCase().trim()
+    const query = searchQuery.value.toLowerCase().trim();
     result = result.filter(
       item =>
         item.question.toLowerCase().includes(query)
         || item.answer.toLowerCase().includes(query),
-    )
+    );
   }
 
-  return result
-})
+  return result;
+});
 
 // 获取分类颜色
 const getCategoryColor = (category) => {
@@ -417,9 +417,9 @@ const getCategoryColor = (category) => {
     features: 'bg-purple-100',
     pricing: 'bg-amber-100',
     security: 'bg-red-100',
-  }
-  return colors[category] || 'bg-gray-100'
-}
+  };
+  return colors[category] || 'bg-gray-100';
+};
 
 // 获取分类图标颜色
 const getCategoryIconColor = (category) => {
@@ -429,9 +429,9 @@ const getCategoryIconColor = (category) => {
     features: 'text-purple-600',
     pricing: 'text-amber-600',
     security: 'text-red-600',
-  }
-  return colors[category] || 'text-gray-600'
-}
+  };
+  return colors[category] || 'text-gray-600';
+};
 
 // 获取分类图标
 const getCategoryIcon = (category) => {
@@ -441,23 +441,23 @@ const getCategoryIcon = (category) => {
     features: 'i-heroicons-sparkles',
     pricing: 'i-heroicons-currency-dollar',
     security: 'i-heroicons-shield-check',
-  }
-  return icons[category] || 'i-heroicons-information-circle'
-}
+  };
+  return icons[category] || 'i-heroicons-information-circle';
+};
 
 // 格式化答案（支持 HTML）
 const formatAnswer = (answer) => {
-  if (!answer) return ''
+  if (!answer) return '';
 
   // 将加粗标记转换为 HTML
-  let formatted = answer.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+  let formatted = answer.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
 
   // 按段落分割（双换行符）
-  const paragraphs = formatted.split(/\n{2,}/).filter(p => p.trim())
+  const paragraphs = formatted.split(/\n{2,}/).filter(p => p.trim());
 
   // 处理每个段落
   const processedParagraphs = paragraphs.map((para) => {
-    para = para.trim()
+    para = para.trim();
 
     // 检查是否是列表项
     if (para.includes('\n• ') || para.startsWith('• ')) {
@@ -469,20 +469,20 @@ const formatAnswer = (answer) => {
         .map(line => line.replace(/^• /, '').trim())
         .filter(Boolean)
         .map(item => `<li>${item}</li>`)
-        .join('')
+        .join('');
 
       return listItems
         ? `<ul class="list-disc list-inside space-y-2 my-3 ml-2">${listItems}</ul>`
-        : ''
+        : '';
     }
 
     // 处理普通段落，将单换行符转换为 <br>
-    para = para.replace(/\n/g, '<br>')
-    return para ? `<p class="my-3">${para}</p>` : ''
-  })
+    para = para.replace(/\n/g, '<br>');
+    return para ? `<p class="my-3">${para}</p>` : '';
+  });
 
-  return processedParagraphs.filter(Boolean).join('')
-}
+  return processedParagraphs.filter(Boolean).join('');
+};
 
 useHead({
   title: `常见问题 - ${SEO.siteName}`,
@@ -494,7 +494,7 @@ useHead({
     },
     { name: 'robots', content: 'index,follow' },
   ],
-})
+});
 </script>
 
 <style scoped>

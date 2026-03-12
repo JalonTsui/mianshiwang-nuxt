@@ -226,7 +226,7 @@
 </template>
 
 <script setup>
-import LiveInterviewCount from './LiveInterviewCount.vue'
+import LiveInterviewCount from './LiveInterviewCount.vue';
 </script>
 
 <style scoped></style>

@@ -362,26 +362,26 @@
 </template>
 
 <script setup>
-import { useInterviewStore } from '@/stores/interview'
-import { navigateTo, useToast } from '#imports'
-import { useHead } from 'nuxt/app'
-import { SEO } from '@/constants/seo'
-import { ref, computed } from 'vue'
+import { useInterviewStore } from '@/stores/interview';
+import { navigateTo, useToast } from '#imports';
+import { useHead } from 'nuxt/app';
+import { SEO } from '@/constants/seo';
+import { ref, computed } from 'vue';
 
-import { getAnalysisReportAPI } from '@/api/interview'
-import { useRoute, useRouter } from 'vue-router'
-import sundayImg from '@/assets/imgs/sunday.jpg'
-import { useGlobalModal } from '@/composables/useGlobalModal'
-import { marked } from 'marked'
+import { getAnalysisReportAPI } from '@/api/interview';
+import { useRoute, useRouter } from 'vue-router';
+import sundayImg from '@/assets/imgs/sunday.jpg';
+import { useGlobalModal } from '@/composables/useGlobalModal';
+import { marked } from 'marked';
 
 // 引入简单的雷达图组件（如果没有外部组件，我们可以在这里定义一个局部组件）
-import RadarChart from '@/components/interview/RadarChart.vue'
+import RadarChart from '@/components/interview/RadarChart.vue';
 
 definePageMeta({
   requiresAuth: true,
   middleware: 'auth',
   layout: 'interview',
-})
+});
 
 useHead({
   title: `面试评估报告 - ${SEO.siteName}`,
@@ -391,32 +391,32 @@ useHead({
       content: '查看 AI 面试评估报告，获取多维度分析与提升建议',
     },
   ],
-})
+});
 
-const { $api } = useNuxtApp()
-const route = useRoute()
-const router = useRouter()
-const interviewStore = useInterviewStore()
-interviewStore.currentStep = 3
-const toast = useToast()
-const globalModal = useGlobalModal()
-const showTrainingModal = ref(false)
+const { $api } = useNuxtApp();
+const route = useRoute();
+const router = useRouter();
+const interviewStore = useInterviewStore();
+interviewStore.currentStep = 3;
+const toast = useToast();
+const globalModal = useGlobalModal();
+const showTrainingModal = ref(false);
 
 /**
  * 是否显示私教训练营按钮
  */
 const showTrainingButton = computed(() => {
   // 岗位匹配关键词
-  const keywords = ['前端', 'web', '开发']
-  const position = reportData.value.position?.toLowerCase() || ''
-  const isRelatedPosition = keywords.some(k => position.includes(k))
+  const keywords = ['前端', 'web', '开发'];
+  const position = reportData.value.position?.toLowerCase() || '';
+  const isRelatedPosition = keywords.some(k => position.includes(k));
 
   // 分数判断
-  const score = Number(reportData.value.matchScore) || 0
-  const isLowScore = score < 70
+  const score = Number(reportData.value.matchScore) || 0;
+  const isLowScore = score < 70;
 
-  return isRelatedPosition && isLowScore
-})
+  return isRelatedPosition && isLowScore;
+});
 
 // 报告数据
 const reportData = ref({
@@ -440,16 +440,16 @@ const reportData = ref({
   totalQuestions: 0,
   questionDistribution: {},
   viewCount: 0,
-})
+});
 
 /**
  * 获取分析报告数据
  */
 const getAnalysisReport = async () => {
   try {
-    const res = await getAnalysisReportAPI($api, route.query.resultId)
+    const res = await getAnalysisReportAPI($api, route.query.resultId);
     if (res) {
-      reportData.value = res
+      reportData.value = res;
     }
   }
   catch (error) {
@@ -457,16 +457,16 @@ const getAnalysisReport = async () => {
       title: '获取报告失败',
       description: error.message,
       color: 'error',
-    })
+    });
   }
-}
+};
 
-getAnalysisReport()
+getAnalysisReport();
 
 const handleRestart = () => {
-  interviewStore.reset()
-  navigateTo('/interview/start')
-}
+  interviewStore.reset();
+  navigateTo('/interview/start');
+};
 
 const handleBackHome = () => {
   globalModal.showModal({
@@ -476,14 +476,14 @@ const handleBackHome = () => {
       {
         label: '确定',
         onClick: () => {
-          navigateTo('/')
+          navigateTo('/');
         },
       },
     ],
-  })
-}
+  });
+};
 
 const handleBackToQuestion = () => {
-  router.back()
-}
+  router.back();
+};
 </script>

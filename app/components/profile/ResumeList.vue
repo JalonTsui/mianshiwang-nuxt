@@ -201,45 +201,45 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
-import { useToast } from '#imports'
+import { ref, computed } from 'vue';
+import { useToast } from '#imports';
 import {
   getResumeListAPI,
   deleteResumeAPI,
   updateResumeNameAPI,
-} from '@/api/resume'
-import dayjs from 'dayjs'
-import { useUserStore } from '@/stores/user'
+} from '@/api/resume';
+import dayjs from 'dayjs';
+import { useUserStore } from '@/stores/user';
 
-const toast = useToast()
-const userStore = useUserStore()
-const { $api } = useNuxtApp()
+const toast = useToast();
+const userStore = useUserStore();
+const { $api } = useNuxtApp();
 /**
  * 获取简历列表
  */
 const getResumeList = async () => {
-  const res = await getResumeListAPI($api)
+  const res = await getResumeListAPI($api);
 
-  userStore.resumes = res || []
-}
-getResumeList()
+  userStore.resumes = res || [];
+};
+getResumeList();
 
-const previewModal = ref(false)
-const previewResume = ref(null)
-const deleteConfirmModal = ref(false)
-const deleteIndex = ref(-1)
-const deleteResume = ref(null)
-const editNameModal = ref(false)
-const editNameValue = ref('')
-const editNameError = ref('')
-const editNameLoading = ref(false)
-const editingResume = ref(null)
-const editingIndex = ref(-1)
+const previewModal = ref(false);
+const previewResume = ref(null);
+const deleteConfirmModal = ref(false);
+const deleteIndex = ref(-1);
+const deleteResume = ref(null);
+const editNameModal = ref(false);
+const editNameValue = ref('');
+const editNameError = ref('');
+const editNameLoading = ref(false);
+const editingResume = ref(null);
+const editingIndex = ref(-1);
 // 格式化日期
 const formatDate = (date) => {
-  if (!date) return ''
-  return dayjs(date).format('YYYY-MM-DD HH:mm')
-}
+  if (!date) return '';
+  return dayjs(date).format('YYYY-MM-DD HH:mm');
+};
 
 // 移除拖拽相关逻辑
 
@@ -247,114 +247,114 @@ const formatDate = (date) => {
 const handlePreview = (resume) => {
   // 判断是否为用户单独上传的简历
   if (!resume.isJianLiWang) {
-    previewResume.value = resume
-    previewModal.value = true
-    return
+    previewResume.value = resume;
+    previewModal.value = true;
+    return;
   }
-  console.log('resume', resume)
+  console.log('resume', resume);
 
   // 环境变量的预览地址
   // 测试环境使用：http://192.168.0.102:3001/
   // 生成环境使用：https://www.lgdsunday.club/
-  const config = useRuntimeConfig()
+  const config = useRuntimeConfig();
 
   previewResume.value = {
     ...resume,
     resumeUrl: `${config.public.resumePreviewUrl}edit?id=${resume.resumeId}&template=${resume.templateName}&token=${userStore.token}`,
-  }
-  previewModal.value = true
-}
+  };
+  previewModal.value = true;
+};
 
 // 删除简历
 const handleDelete = (index, resume) => {
-  deleteIndex.value = index
-  deleteResume.value = resume
-  deleteConfirmModal.value = true
-}
+  deleteIndex.value = index;
+  deleteResume.value = resume;
+  deleteConfirmModal.value = true;
+};
 
 // 确认删除
 const confirmDelete = async () => {
-  const res = await deleteResumeAPI($api, deleteResume.value.resumeId)
+  const res = await deleteResumeAPI($api, deleteResume.value.resumeId);
   if (res) {
     toast.add({
       title: '删除成功',
       color: 'success',
-    })
-    userStore.resumes.splice(deleteIndex.value, 1)
-    deleteConfirmModal.value = false
-    deleteIndex.value = -1
-    deleteResume.value = null
+    });
+    userStore.resumes.splice(deleteIndex.value, 1);
+    deleteConfirmModal.value = false;
+    deleteIndex.value = -1;
+    deleteResume.value = null;
   }
-}
+};
 
 const handleEditName = (index, resume) => {
-  editingIndex.value = index
-  editingResume.value = resume
-  editNameValue.value = resume.resumeName
-  editNameError.value = ''
-  editNameModal.value = true
-}
+  editingIndex.value = index;
+  editingResume.value = resume;
+  editNameValue.value = resume.resumeName;
+  editNameError.value = '';
+  editNameModal.value = true;
+};
 
 const closeEditNameModal = () => {
-  editNameModal.value = false
-  editNameLoading.value = false
-  editNameError.value = ''
-  editNameValue.value = ''
-  editingIndex.value = -1
-  editingResume.value = null
-}
+  editNameModal.value = false;
+  editNameLoading.value = false;
+  editNameError.value = '';
+  editNameValue.value = '';
+  editingIndex.value = -1;
+  editingResume.value = null;
+};
 
 const confirmEditName = async () => {
-  const value = editNameValue.value.trim()
+  const value = editNameValue.value.trim();
   if (!value) {
-    editNameError.value = '请输入新的简历名称'
-    return
+    editNameError.value = '请输入新的简历名称';
+    return;
   }
   if (value.length > 10) {
-    editNameError.value = '简历名称不能超过 10 个字符'
-    return
+    editNameError.value = '简历名称不能超过 10 个字符';
+    return;
   }
 
   if (!editingResume.value) {
-    editNameError.value = '未找到需要修改的简历'
-    return
+    editNameError.value = '未找到需要修改的简历';
+    return;
   }
 
-  editNameLoading.value = true
+  editNameLoading.value = true;
   try {
     await updateResumeNameAPI($api, {
       resumeId: editingResume.value.resumeId,
       resumeName: value,
-    })
+    });
 
-    userStore.resumes[editingIndex.value].resumeName = value
+    userStore.resumes[editingIndex.value].resumeName = value;
     toast.add({
       title: '修改成功',
       color: 'success',
-    })
-    closeEditNameModal()
+    });
+    closeEditNameModal();
   }
   catch (error) {
     toast.add({
       title: '修改失败',
       description: error?.message || '请稍后再试',
       color: 'error',
-    })
+    });
   }
   finally {
-    editNameLoading.value = false
+    editNameLoading.value = false;
   }
-}
+};
 
 const previewTitle = computed(() => {
-  if (!previewResume.value) return '简历预览'
+  if (!previewResume.value) return '简历预览';
 
   if (!previewResume.value.isJianLiWang) {
-    return previewResume.value?.resumeName
+    return previewResume.value?.resumeName;
   }
 
-  return previewResume.value?.resumeName + '（支持在线修改，可同步生效）'
-})
+  return previewResume.value?.resumeName + '（支持在线修改，可同步生效）';
+});
 </script>
 
 <style scoped>

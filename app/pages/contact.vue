@@ -155,36 +155,36 @@
 </template>
 
 <script setup>
-import { SEO } from '@/constants/seo'
-import { useHead } from 'nuxt/app'
-import wechatQRCode from '@/assets/imgs/sunday.jpg'
+import { SEO } from '@/constants/seo';
+import { useHead } from 'nuxt/app';
+import wechatQRCode from '@/assets/imgs/sunday.jpg';
 
-const email = 'lgd_sunday@163.com'
-const wechatId = 'LGD_Sunday'
+const email = 'lgd_sunday@163.com';
+const wechatId = 'LGD_Sunday';
 
 // 复制微信号到剪贴板
 const copyWeChat = async () => {
   try {
-    await navigator.clipboard.writeText(wechatId)
+    await navigator.clipboard.writeText(wechatId);
     // 这里可以添加一个 toast 提示，但需要检查项目中是否有 toast 组件
-    alert('微信号已复制到剪贴板')
+    alert('微信号已复制到剪贴板');
   }
   catch (err) {
     // 降级方案
-    const textArea = document.createElement('textarea')
-    textArea.value = wechatId
-    document.body.appendChild(textArea)
-    textArea.select()
+    const textArea = document.createElement('textarea');
+    textArea.value = wechatId;
+    document.body.appendChild(textArea);
+    textArea.select();
     try {
-      document.execCommand('copy')
-      alert('微信号已复制到剪贴板')
+      document.execCommand('copy');
+      alert('微信号已复制到剪贴板');
     }
     catch (fallbackErr) {
-      alert('复制失败，请手动复制：' + wechatId)
+      alert('复制失败，请手动复制：' + wechatId);
     }
-    document.body.removeChild(textArea)
+    document.body.removeChild(textArea);
   }
-}
+};
 
 useHead({
   title: `联系我们 - ${SEO.siteName}`,
@@ -196,7 +196,7 @@ useHead({
     },
     { name: 'robots', content: 'index,follow' },
   ],
-})
+});
 </script>
 
 <style scoped></style>

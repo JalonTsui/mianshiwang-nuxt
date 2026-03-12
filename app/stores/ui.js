@@ -1,4 +1,4 @@
-import { defineStore } from 'pinia'
+import { defineStore } from 'pinia';
 
 export const useUIStore = defineStore('ui', {
   state: () => ({
@@ -7,12 +7,12 @@ export const useUIStore = defineStore('ui', {
   }),
   actions: {
     showAuthPrompt(path = '/') {
-      this.authPromptOpen = true
-      this.authRedirectPath = path || '/'
+      this.authPromptOpen = true;
+      this.authRedirectPath = path || '/';
     },
     hideAuthPrompt() {
-      this.authPromptOpen = false
-      this.authRedirectPath = '/'
+      this.authPromptOpen = false;
+      this.authRedirectPath = '/';
     },
   },
-})
+});

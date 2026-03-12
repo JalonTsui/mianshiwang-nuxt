@@ -665,36 +665,36 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
-import InterviewTip from '@/components/interview/interviewTip.vue'
-import { useInterviewStore } from '@/stores/interview'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
+import InterviewTip from '@/components/interview/interviewTip.vue';
+import { useInterviewStore } from '@/stores/interview';
 
 defineProps({
   serviceType: {
     type: String,
     required: true,
   },
-})
+});
 
-const interviewStore = useInterviewStore()
+const interviewStore = useInterviewStore();
 
 // 面试官信息
 
 // 动画状态
-const isBlinking = ref(false)
-const mouthOpen = ref(0)
-const soundWave = ref(0)
-const eyebrowOffset = ref(0)
+const isBlinking = ref(false);
+const mouthOpen = ref(0);
+const soundWave = ref(0);
+const eyebrowOffset = ref(0);
 
 // 面试时长（秒）
-const elapsedSeconds = ref(0)
+const elapsedSeconds = ref(0);
 
 // 定时器
-let blinkInterval = null
-let mouthAnimationInterval = null
-let soundWaveInterval = null
-let eyebrowInterval = null
-let durationInterval = null
+let blinkInterval = null;
+let mouthAnimationInterval = null;
+let soundWaveInterval = null;
+let eyebrowInterval = null;
+let durationInterval = null;
 
 /**
  * 面试是否正在进行
@@ -703,201 +703,201 @@ const isOnline = computed(() => {
   return (
     interviewStore.interviewStatus === 'in_progress'
     || interviewStore.interviewStatus === 'starting'
-  )
-})
+  );
+});
 
 // 已面试时长（格式化为 HH:mm:ss）
 const formattedDuration = computed(() => {
-  const total = elapsedSeconds.value
-  const hours = Math.floor(total / 3600)
-  const minutes = Math.floor((total % 3600) / 60)
-  const seconds = total % 60
+  const total = elapsedSeconds.value;
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
 
-  const pad = n => String(n).padStart(2, '0')
-  return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
-})
+  const pad = n => String(n).padStart(2, '0');
+  return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+});
 
 // 监听 formattedDuration，同步到全局 store，方便其他组件使用
 watch(
   formattedDuration,
   (value) => {
-    interviewStore.interviewDuration = value
+    interviewStore.interviewDuration = value;
   },
   { immediate: true },
-)
+);
 
 /**
  * 面试官是否正在说话
  */
 const isSpeaking = computed(() => {
-  return interviewStore.interviewEventType === 'question'
-})
+  return interviewStore.interviewEventType === 'question';
+});
 
 const statusText = computed(() => {
-  if (isSpeaking.value) return '面试官正在说话...'
-  if (isOnline.value) return '正在倾听...'
-  return '准备就绪'
-})
+  if (isSpeaking.value) return '面试官正在说话...';
+  if (isOnline.value) return '正在倾听...';
+  return '准备就绪';
+});
 
 const statusClass = computed(() => {
   if (isSpeaking.value) {
-    return 'bg-indigo-100 text-indigo-700'
+    return 'bg-indigo-100 text-indigo-700';
   }
   if (isOnline.value) {
-    return 'bg-green-100 text-green-700'
+    return 'bg-green-100 text-green-700';
   }
-  return 'bg-gray-100 text-gray-600'
-})
+  return 'bg-gray-100 text-gray-600';
+});
 
 // 眨眼动画
 const startBlinking = () => {
   const blink = () => {
-    isBlinking.value = true
+    isBlinking.value = true;
     setTimeout(() => {
-      isBlinking.value = false
-    }, 150)
-  }
+      isBlinking.value = false;
+    }, 150);
+  };
 
   // 随机眨眼
   blinkInterval = setInterval(() => {
     if (Math.random() > 0.7) {
-      blink()
+      blink();
     }
-  }, 3000)
-}
+  }, 3000);
+};
 
 // 启动/停止计时器
 const startDurationTimer = () => {
   // 避免重复开启
-  if (durationInterval) return
+  if (durationInterval) return;
 
   durationInterval = setInterval(() => {
-    if (!isOnline.value) return
-    elapsedSeconds.value += 1
-  }, 1000)
-}
+    if (!isOnline.value) return;
+    elapsedSeconds.value += 1;
+  }, 1000);
+};
 
 const stopDurationTimer = () => {
   if (durationInterval) {
-    clearInterval(durationInterval)
-    durationInterval = null
+    clearInterval(durationInterval);
+    durationInterval = null;
   }
-}
+};
 
 // 嘴巴动画
 const animateMouth = (text) => {
   if (!text) {
-    mouthOpen.value = 0
-    return
+    mouthOpen.value = 0;
+    return;
   }
 
-  let index = 0
-  const chars = text.split('')
+  let index = 0;
+  const chars = text.split('');
 
   if (mouthAnimationInterval) {
-    clearInterval(mouthAnimationInterval)
+    clearInterval(mouthAnimationInterval);
   }
 
   mouthAnimationInterval = setInterval(() => {
     if (index >= chars.length) {
-      mouthOpen.value = 0
-      clearInterval(mouthAnimationInterval)
-      return
+      mouthOpen.value = 0;
+      clearInterval(mouthAnimationInterval);
+      return;
     }
 
-    const char = chars[index]
+    const char = chars[index];
 
     // 根据字符类型设置嘴型
     if (/[aeiou啊阿呀哦喔额]/i.test(char)) {
-      mouthOpen.value = 0.8 + Math.random() * 0.2
+      mouthOpen.value = 0.8 + Math.random() * 0.2;
     }
     else if (/[，。！？,.!?\s]/.test(char)) {
-      mouthOpen.value = 0
+      mouthOpen.value = 0;
     }
     else if (/[bpmf波不么]/i.test(char)) {
-      mouthOpen.value = 0.2
+      mouthOpen.value = 0.2;
     }
     else {
-      mouthOpen.value = 0.4 + Math.random() * 0.2
+      mouthOpen.value = 0.4 + Math.random() * 0.2;
     }
 
-    index++
-  }, 50)
-}
+    index++;
+  }, 50);
+};
 
 // 声波动画
 const animateSoundWave = () => {
-  let direction = 1
+  let direction = 1;
   soundWaveInterval = setInterval(() => {
-    soundWave.value += 0.1 * direction
+    soundWave.value += 0.1 * direction;
     if (soundWave.value >= 1 || soundWave.value <= 0) {
-      direction *= -1
+      direction *= -1;
     }
-  }, 100)
-}
+  }, 100);
+};
 
 // 眉毛表情
 const animateEyebrow = () => {
   eyebrowInterval = setInterval(() => {
     if (Math.random() > 0.95) {
       // 偶尔挑眉（表示思考或强调）
-      eyebrowOffset.value = -2
+      eyebrowOffset.value = -2;
       setTimeout(() => {
-        eyebrowOffset.value = 0
-      }, 300)
+        eyebrowOffset.value = 0;
+      }, 300);
     }
-  }, 2000)
-}
+  }, 2000);
+};
 
 // 监听流式输出
 watch(
   () => interviewStore.interviewEventType,
   (interviewEventType) => {
     if (interviewEventType === 'question') {
-      animateSoundWave()
+      animateSoundWave();
       const lastMessage
-        = interviewStore.messages[interviewStore.messages.length - 1]
+        = interviewStore.messages[interviewStore.messages.length - 1];
       if (lastMessage && lastMessage.role === 'interviewer') {
-        animateMouth(lastMessage.content)
+        animateMouth(lastMessage.content);
       }
     }
     else {
       if (soundWaveInterval) {
-        clearInterval(soundWaveInterval)
-        soundWave.value = 0
+        clearInterval(soundWaveInterval);
+        soundWave.value = 0;
       }
       if (mouthAnimationInterval) {
-        clearInterval(mouthAnimationInterval)
-        mouthOpen.value = 0
+        clearInterval(mouthAnimationInterval);
+        mouthOpen.value = 0;
       }
     }
   },
-)
+);
 
 // 监听消息变化
 watch(
   () => interviewStore.messages,
   (messages) => {
     if (messages.length > 0) {
-      const lastMessage = messages[messages.length - 1]
+      const lastMessage = messages[messages.length - 1];
       if (
         lastMessage.role === 'interviewer'
         && interviewStore.interviewEventType === 'question'
       ) {
-        animateMouth(lastMessage.content)
+        animateMouth(lastMessage.content);
       }
     }
   },
   { deep: true },
-)
+);
 
 onMounted(() => {
-  startBlinking()
-  animateEyebrow()
+  startBlinking();
+  animateEyebrow();
 
   // 根据当前状态决定是否需要启动计时器
   if (isOnline.value) {
-    startDurationTimer()
+    startDurationTimer();
   }
 
   // 监听面试状态变化，控制计时器
@@ -906,24 +906,24 @@ onMounted(() => {
     (status) => {
       if (status === 'in_progress') {
         // 重新开始面试时从 0 开始计时
-        elapsedSeconds.value = 0
-        startDurationTimer()
+        elapsedSeconds.value = 0;
+        startDurationTimer();
       }
       else if (status === 'ended' || status === 'idle') {
-        stopDurationTimer()
+        stopDurationTimer();
       }
     },
     { immediate: false },
-  )
-})
+  );
+});
 
 onUnmounted(() => {
-  if (blinkInterval) clearInterval(blinkInterval)
-  if (mouthAnimationInterval) clearInterval(mouthAnimationInterval)
-  if (soundWaveInterval) clearInterval(soundWaveInterval)
-  if (eyebrowInterval) clearInterval(eyebrowInterval)
-  if (durationInterval) clearInterval(durationInterval)
-})
+  if (blinkInterval) clearInterval(blinkInterval);
+  if (mouthAnimationInterval) clearInterval(mouthAnimationInterval);
+  if (soundWaveInterval) clearInterval(soundWaveInterval);
+  if (eyebrowInterval) clearInterval(eyebrowInterval);
+  if (durationInterval) clearInterval(durationInterval);
+});
 </script>
 
 <style scoped>

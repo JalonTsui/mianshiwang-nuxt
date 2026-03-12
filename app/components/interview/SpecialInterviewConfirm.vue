@@ -79,10 +79,10 @@
 </template>
 
 <script setup>
-import { ref, watch, computed } from 'vue'
-import { SERVICE_TAGS } from '@/constants/vip'
-import { useInterviewStore } from '@/stores/interview'
-import { useGlobalModal } from '@/composables/useGlobalModal'
+import { ref, watch, computed } from 'vue';
+import { SERVICE_TAGS } from '@/constants/vip';
+import { useInterviewStore } from '@/stores/interview';
+import { useGlobalModal } from '@/composables/useGlobalModal';
 
 const props = defineProps({
   /**
@@ -114,10 +114,10 @@ const props = defineProps({
     type: Function,
     default: null,
   },
-})
+});
 
-const globalModal = useGlobalModal()
-const interviewStore = useInterviewStore()
+const globalModal = useGlobalModal();
+const interviewStore = useInterviewStore();
 
 // 服务配置映射
 const serviceConfig = computed(() => {
@@ -179,20 +179,20 @@ const serviceConfig = computed(() => {
         },
       ],
     },
-  }
+  };
 
-  return configs[props.serviceType] || configs[SERVICE_TAGS.SPECIAL]
-})
+  return configs[props.serviceType] || configs[SERVICE_TAGS.SPECIAL];
+});
 
 const handleConfirm = () => {
   if (props.remainingCount <= 0) {
-    return
+    return;
   }
-  props.onConfirm?.()
-}
+  props.onConfirm?.();
+};
 
 const handleGoToRecharge = () => {
-  globalModal.closeModal()
-  navigateTo('/profile')
-}
+  globalModal.closeModal();
+  navigateTo('/profile');
+};
 </script>

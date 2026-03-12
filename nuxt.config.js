@@ -1,16 +1,16 @@
 // nuxt.config.ts
-import * as path from 'node:path'
-import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
-import { defineNuxtConfig } from 'nuxt/config'
+import * as path from 'node:path';
+import { createSvgIconsPlugin } from 'vite-plugin-svg-icons';
+import { defineNuxtConfig } from 'nuxt/config';
 import {
   SEO,
   jsonLdWebsite,
   jsonLdOrganization,
   generateMetaTags,
   absoluteUrl,
-} from './app/constants/seo'
+} from './app/constants/seo';
 
-const useLightningCSS = true
+const useLightningCSS = true;
 
 export default defineNuxtConfig({
   // 源码目录
@@ -227,4 +227,4 @@ export default defineNuxtConfig({
       __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
     },
   },
-})
+});

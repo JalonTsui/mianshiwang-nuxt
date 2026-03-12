@@ -281,72 +281,72 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
-import { SpeechRecognitionOptimizer, TECH_VOCABULARY } from '@/utils/speechRecognitionOptimizer'
+import { ref, computed } from 'vue';
+import { SpeechRecognitionOptimizer, TECH_VOCABULARY } from '@/utils/speechRecognitionOptimizer';
 
-import { getOptimizerConfigByProfession } from '@/config/speechRecognitionConfig'
+import { getOptimizerConfigByProfession } from '@/config/speechRecognitionConfig';
 
 // 配置
-const profession = ref('programmer')
-const context = ref('interview')
-const addPunctuation = ref(true)
-const timeSinceLastFinal = ref(1000)
+const profession = ref('programmer');
+const context = ref('interview');
+const addPunctuation = ref(true);
+const timeSinceLastFinal = ref(1000);
 
 // 测试数据
-const inputText = ref('')
-const outputText = ref('')
-const batchResults = ref([])
-const history = ref([])
+const inputText = ref('');
+const outputText = ref('');
+const batchResults = ref([]);
+const history = ref([]);
 
 // 优化器实例
-let optimizer = null
+let optimizer = null;
 
 // 初始化优化器
 const initOptimizer = () => {
-  const config = getOptimizerConfigByProfession(profession.value)
+  const config = getOptimizerConfigByProfession(profession.value);
   optimizer = new SpeechRecognitionOptimizer({
     ...config,
     context: context.value,
-  })
+  });
 
   // 添加自定义词汇
   if (config.customVocabulary) {
-    optimizer.addCustomVocabulary(config.customVocabulary)
+    optimizer.addCustomVocabulary(config.customVocabulary);
   }
 
   // 更新历史记录
-  history.value = optimizer.getHistory()
-}
+  history.value = optimizer.getHistory();
+};
 
 // 初始化
-initOptimizer()
+initOptimizer();
 
 // 更新优化器
 const updateOptimizer = () => {
-  initOptimizer()
-}
+  initOptimizer();
+};
 
 // 优化文本
 const optimizeText = () => {
   if (!inputText.value.trim()) {
-    alert('请输入测试文本')
-    return
+    alert('请输入测试文本');
+    return;
   }
 
   outputText.value = optimizer.optimize(inputText.value, {
     addPunctuation: addPunctuation.value,
     timeSinceLastFinal: timeSinceLastFinal.value,
-  })
+  });
 
-  history.value = optimizer.getHistory()
-}
+  history.value = optimizer.getHistory();
+};
 
 // 清除历史
 const clearHistory = () => {
-  optimizer.clearHistory()
-  history.value = []
-  outputText.value = ''
-}
+  optimizer.clearHistory();
+  history.value = [];
+  outputText.value = '';
+};
 
 // 加载示例
 const useExample = () => {
@@ -354,10 +354,10 @@ const useExample = () => {
     programmer: '我熟悉皮埃奇皮和杰斯嗯嗯还有瑞阿克特啊',
     designer: '我设计了原形图和交互稿呃还有视觉稿',
     pm: '我做了需求分析啊和竞品分析嗯嗯还有虚求文档',
-  }
+  };
 
-  inputText.value = examples[profession.value] || examples.programmer
-}
+  inputText.value = examples[profession.value] || examples.programmer;
+};
 
 // 批量测试
 const runBatchTest = () => {
@@ -372,7 +372,7 @@ const runBatchTest = () => {
     '调用这个街口',
     '写了一些带吗',
     '连接数剧库',
-  ]
+  ];
 
   batchResults.value = testCases.map(input => ({
     input,
@@ -380,34 +380,34 @@ const runBatchTest = () => {
       addPunctuation: addPunctuation.value,
       timeSinceLastFinal: timeSinceLastFinal.value,
     }),
-  }))
-}
+  }));
+};
 
 // 获取变化描述
 const getChanges = () => {
-  const changes = []
+  const changes = [];
 
   if (inputText.value.includes('嗯') || inputText.value.includes('啊') || inputText.value.includes('呃')) {
-    changes.push('移除了口语化词汇')
+    changes.push('移除了口语化词汇');
   }
 
-  const techWords = ['皮埃奇皮', '杰斯', '维优易', '瑞阿克特']
+  const techWords = ['皮埃奇皮', '杰斯', '维优易', '瑞阿克特'];
   if (techWords.some(word => inputText.value.includes(word))) {
-    changes.push('识别了技术词汇')
+    changes.push('识别了技术词汇');
   }
 
   if (outputText.value.includes('。') || outputText.value.includes('，') || outputText.value.includes('？')) {
-    changes.push('添加了标点符号')
+    changes.push('添加了标点符号');
   }
 
-  return changes.join('、') || '无明显变化'
-}
+  return changes.join('、') || '无明显变化';
+};
 
 // 技术词汇示例（取前10个）
 const techVocabularySample = computed(() => {
-  const entries = Object.entries(TECH_VOCABULARY).slice(0, 10)
-  return Object.fromEntries(entries)
-})
+  const entries = Object.entries(TECH_VOCABULARY).slice(0, 10);
+  return Object.fromEntries(entries);
+});
 
 // SEO 配置（仅开发环境）
 if (import.meta.dev) {
@@ -415,7 +415,7 @@ if (import.meta.dev) {
     title: '语音识别优化器测试',
     description: '测试和调试语音识别文本优化功能',
     noIndex: true,
-  })
+  });
 }
 </script>
 

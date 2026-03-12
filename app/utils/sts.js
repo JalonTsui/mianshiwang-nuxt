@@ -1,8 +1,8 @@
-import OSS from 'ali-oss'
-import { getSts } from '@/api/sys'
+import OSS from 'ali-oss';
+import { getSts } from '@/api/sys';
 
 export const getOSSClient = async ($api) => {
-  const { AccessKeyId, AccessKeySecret, SecurityToken } = await getSts($api)
+  const { AccessKeyId, AccessKeySecret, SecurityToken } = await getSts($api);
   return new OSS({
     // yourRegion填写Bucket所在地域。以华东1（杭州）为例，Region填写为oss-cn-hangzhou。
     region: 'oss-cn-beijing',
@@ -25,5 +25,5 @@ export const getOSSClient = async ($api) => {
     // },
     // // 刷新临时访问凭证的时间间隔，单位为毫秒。
     // refreshSTSTokenInterval: 5 * 1000
-  })
-}
+  });
+};

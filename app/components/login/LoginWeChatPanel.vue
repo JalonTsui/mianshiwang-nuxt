@@ -144,82 +144,82 @@
 </template>
 
 <script setup>
-import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
-import { useNuxtApp, useToast } from '#imports'
+import { computed, onMounted, onBeforeUnmount, ref } from 'vue';
+import { useNuxtApp, useToast } from '#imports';
 import {
   generateWechatQRCodeAPI,
   checkWechatQRCodeStatusAPI,
   testLogin as testLoginAPI,
-} from '@/api/login'
-import { useUserStore } from '@/stores/user'
-import { handleLoginSuccess } from '@/permission'
+} from '@/api/login';
+import { useUserStore } from '@/stores/user';
+import { handleLoginSuccess } from '@/permission';
 
 // 判断是否是开发环境
-const isDev = import.meta.dev
+const isDev = import.meta.dev;
 
 // 组件向父级抛出的事件：微信快速登录请求、二维码刷新提示
-const emit = defineEmits(['refreshQr'])
+const emit = defineEmits(['refreshQr']);
 
-const userStore = useUserStore()
+const userStore = useUserStore();
 
 // 二维码有效倒计时（秒）
-const countDown = ref(300)
+const countDown = ref(300);
 // 用于触发二维码刷新（防缓存）
-const qrSeed = ref(Date.now())
+const qrSeed = ref(Date.now());
 // 同意协议开关
-const agree = ref(true)
+const agree = ref(true);
 
 // 二维码图片地址（由后端返回的真实登录二维码链接）
-const qrCodeUrl = ref('')
-const qrCodeId = ref('') // 二维码ID
-const scanSuccess = ref(false)
+const qrCodeUrl = ref('');
+const qrCodeId = ref(''); // 二维码ID
+const scanSuccess = ref(false);
 
 // 是否过期：倒计时归零视为过期
-const isExpired = computed(() => countDown.value <= 0)
+const isExpired = computed(() => countDown.value <= 0);
 
 // 倒计时计时器句柄
-let timer = null
+let timer = null;
 // 扫码状态轮询计时器
-let qrCodeCheckTimer = null
+let qrCodeCheckTimer = null;
 
 // 启动倒计时（每次刷新二维码都会重置）
 const startTimer = () => {
   if (timer) {
-    window.clearInterval(timer)
-    timer = null
+    window.clearInterval(timer);
+    timer = null;
   }
-  countDown.value = 300
+  countDown.value = 300;
   timer = window.setInterval(() => {
     if (countDown.value > 0) {
-      countDown.value -= 1
+      countDown.value -= 1;
     }
     else {
       // 到期后自动刷新二维码（与文案保持一致）
-      refreshQr()
+      refreshQr();
     }
-  }, 1000)
-}
+  }, 1000);
+};
 
 // 通过接口获取微信扫码登录二维码，并更新展示
-const { $api } = useNuxtApp()
+const { $api } = useNuxtApp();
 
 // 拉取二维码地址（后端可能返回不同字段名，做兼容处理）
 const loadQrCode = async () => {
-  const response = await generateWechatQRCodeAPI($api)
-  qrCodeUrl.value = response.qrCodeUrl
-  qrCodeId.value = response.qrCodeId
-  startQRCodeCheck()
-}
+  const response = await generateWechatQRCodeAPI($api);
+  qrCodeUrl.value = response.qrCodeUrl;
+  qrCodeId.value = response.qrCodeId;
+  startQRCodeCheck();
+};
 
 // 检查二维码状态
 async function checkQRCodeStatus() {
   try {
     // 调用后端接口检查扫码状态
-    const response = await checkWechatQRCodeStatusAPI($api, qrCodeId.value)
+    const response = await checkWechatQRCodeStatusAPI($api, qrCodeId.value);
 
     if (response.user && response.token) {
       // 登录成功之后的操作
-      loginHandle(response)
+      loginHandle(response);
     }
   }
   catch (error) {
@@ -233,61 +233,61 @@ async function checkQRCodeStatus() {
  */
 const loginHandle = async (response) => {
   // 为 userStore 赋值
-  userStore.isLogin = true
-  userStore.userInfo = response.user
-  userStore.token = response.token
+  userStore.isLogin = true;
+  userStore.userInfo = response.user;
+  userStore.token = response.token;
 
   // 停止轮询，避免多次跳转
   if (qrCodeCheckTimer) {
-    clearInterval(qrCodeCheckTimer)
-    qrCodeCheckTimer = null
+    clearInterval(qrCodeCheckTimer);
+    qrCodeCheckTimer = null;
   }
   // 切换组件 UI，隐藏二维码
-  scanSuccess.value = true
+  scanSuccess.value = true;
   // 停止倒计时
   if (timer) {
-    window.clearInterval(timer)
-    timer = null
+    window.clearInterval(timer);
+    timer = null;
   }
   // 使用统一的登录成功处理，跳转回登录前的页面（稍作停留展示成功UI）
-  setTimeout(() => handleLoginSuccess(), 1200)
-}
+  setTimeout(() => handleLoginSuccess(), 1200);
+};
 
 // 开始检查扫码状态
 function startQRCodeCheck() {
   qrCodeCheckTimer = setInterval(() => {
-    checkQRCodeStatus()
-  }, 2000)
+    checkQRCodeStatus();
+  }, 2000);
 }
 
 // 刷新二维码：更新种子、重置倒计时、拉取新链接并通知父组件
 const refreshQr = async () => {
-  qrSeed.value = Date.now()
-  startTimer()
-  await loadQrCode()
-  emit('refreshQr')
-}
+  qrSeed.value = Date.now();
+  startTimer();
+  await loadQrCode();
+  emit('refreshQr');
+};
 
 // 组件挂载后，启动倒计时并立即拉取一次二维码
 onMounted(async () => {
-  startTimer()
-  await loadQrCode()
-})
+  startTimer();
+  await loadQrCode();
+});
 
 // 组件卸载前清理计时器
 onBeforeUnmount(() => {
   if (timer) {
-    window.clearInterval(timer)
+    window.clearInterval(timer);
   }
-})
+});
 
 /**
  * 本地测试登录
  */
 const testLogin = async () => {
-  const response = await testLoginAPI($api)
-  loginHandle(response)
-}
+  const response = await testLoginAPI($api);
+  loginHandle(response);
+};
 </script>
 
 <style scoped></style>

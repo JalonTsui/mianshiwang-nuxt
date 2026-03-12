@@ -1,14 +1,14 @@
 // 兑换一次服务（服务包含简历押题 / 专项面试 / 综合面试）的成本
-export const REDEEM_COST = 20
+export const REDEEM_COST = 20;
 
 // 自定义充值
-export const CUSTOM_RECHARGE_ID = 'custom'
+export const CUSTOM_RECHARGE_ID = 'custom';
 // 服务标记
 export const SERVICE_TAGS = {
   RESUME: 'resume',
   SPECIAL: 'special',
   BEHAVIOR: 'behavior',
-}
+};
 
 // 服务亮点列表 - 三大核心服务类型
 export const serviceHighlights = [
@@ -52,7 +52,7 @@ export const serviceHighlights = [
     icon: 'i-heroicons-chat-bubble-left-right',
     highlight: '约 45 分钟，双重评估维度',
   },
-]
+];
 
 // 充值套餐列表
 // 需要和 后端套餐验证一致才有效。不从后端获取数据的原因为：尽量减少接口请求次数
@@ -152,7 +152,7 @@ export const rechargePlans = [
       },
     ],
   },
-]
+];
 
 // 支付方式列表
 export const paymentMethods = [
@@ -168,11 +168,11 @@ export const paymentMethods = [
     description: '支持花呗分期',
     icon: 'alipay',
   },
-]
+];
 
 // 兑换服务列表
 export const redeemServices = [
   { type: SERVICE_TAGS.RESUME, label: serviceHighlights[0].title },
   { type: SERVICE_TAGS.SPECIAL, label: serviceHighlights[1].title },
   { type: SERVICE_TAGS.BEHAVIOR, label: serviceHighlights[2].title },
-]
+];

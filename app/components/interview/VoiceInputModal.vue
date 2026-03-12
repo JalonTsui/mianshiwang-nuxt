@@ -58,8 +58,8 @@
 </template>
 
 <script setup>
-import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
-import { SpeechRecognitionOptimizer } from '@/utils/speechRecognitionOptimizer'
+import { onMounted, onBeforeUnmount, ref, watch } from 'vue';
+import { SpeechRecognitionOptimizer } from '@/utils/speechRecognitionOptimizer';
 
 const props = defineProps({
   initialText: {
@@ -88,75 +88,75 @@ const props = defineProps({
     type: String,
     default: 'interview', // interview, general, tech
   },
-})
+});
 
-const transcript = ref(props.initialText || '')
-const listening = ref(false)
-const recognitionRef = ref(null)
-const lastFinalTime = ref(0) // 记录上次 final 结果的时间
-const sessionTranscript = ref('') // 当前会话的临时文本
-const lastProcessedIndex = ref(0) // 记录已处理的结果索引，避免重复处理
+const transcript = ref(props.initialText || '');
+const listening = ref(false);
+const recognitionRef = ref(null);
+const lastFinalTime = ref(0); // 记录上次 final 结果的时间
+const sessionTranscript = ref(''); // 当前会话的临时文本
+const lastProcessedIndex = ref(0); // 记录已处理的结果索引，避免重复处理
 
 // 创建语音识别优化器实例
 const optimizer = new SpeechRecognitionOptimizer({
   context: props.context,
   profession: props.profession,
   maxHistoryLength: 10,
-})
+});
 
 const getSR = () => {
-  if (typeof window === 'undefined') return null
-  return window.SpeechRecognition || window.webkitSpeechRecognition || null
-}
+  if (typeof window === 'undefined') return null;
+  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+};
 
 // 注意：文本优化功能已迁移到 @/utils/speechRecognitionOptimizer.js
 // 现在使用优化器实例进行所有文本处理
 
 const initRecognition = () => {
-  const SR = getSR()
-  if (!SR) return
-  const rec = new SR()
+  const SR = getSR();
+  if (!SR) return;
+  const rec = new SR();
 
   // 优化识别参数
-  rec.lang = 'zh-CN' // 中文识别
-  rec.continuous = true // 持续识别
-  rec.interimResults = true // 返回临时结果
-  rec.maxAlternatives = 1 // 只获取最佳结果
+  rec.lang = 'zh-CN'; // 中文识别
+  rec.continuous = true; // 持续识别
+  rec.interimResults = true; // 返回临时结果
+  rec.maxAlternatives = 1; // 只获取最佳结果
 
   rec.onstart = () => {
-    listening.value = true
-    sessionTranscript.value = '' // 重置会话文本
-    lastFinalTime.value = Date.now()
-    lastProcessedIndex.value = 0 // 重置处理索引
-    optimizer.clearHistory() // 清除优化器历史记录，开始新会话
-  }
+    listening.value = true;
+    sessionTranscript.value = ''; // 重置会话文本
+    lastFinalTime.value = Date.now();
+    lastProcessedIndex.value = 0; // 重置处理索引
+    optimizer.clearHistory(); // 清除优化器历史记录，开始新会话
+  };
 
   rec.onend = () => {
-    listening.value = false
-  }
+    listening.value = false;
+  };
 
   rec.onerror = (event) => {
-    console.error('语音识别错误:', event.error)
-    listening.value = false
-  }
+    console.error('语音识别错误:', event.error);
+    listening.value = false;
+  };
 
   rec.onresult = (event) => {
     // 只处理新的结果，避免重复处理
     // event.results 是累积的，包含从开始到现在的所有结果
     // 我们只需要处理 lastProcessedIndex 之后的新结果
 
-    let interimText = '' // 临时的中间结果
+    let interimText = ''; // 临时的中间结果
 
     for (let i = lastProcessedIndex.value; i < event.results.length; ++i) {
-      const result = event.results[i]
-      const text = result[0].transcript
+      const result = event.results[i];
+      const text = result[0].transcript;
 
       if (result.isFinal) {
         // 这是一个最终确定的结果
         // 计算距离上次 final 结果的时间间隔
-        const now = Date.now()
-        const timeSinceLastFinal = now - lastFinalTime.value
-        lastFinalTime.value = now
+        const now = Date.now();
+        const timeSinceLastFinal = now - lastFinalTime.value;
+        lastFinalTime.value = now;
 
         // 使用优化器进行文本处理
         // 优化器会自动处理：
@@ -168,24 +168,24 @@ const initRecognition = () => {
         const processedText = optimizer.optimize(text, {
           addPunctuation: true,
           timeSinceLastFinal,
-        })
+        });
 
         // 追加到会话文本
-        sessionTranscript.value += processedText
+        sessionTranscript.value += processedText;
 
         // 更新已处理的索引（final 结果已处理）
-        lastProcessedIndex.value = i + 1
+        lastProcessedIndex.value = i + 1;
 
         // 更新最终的 transcript
-        transcript.value = props.initialText + sessionTranscript.value
+        transcript.value = props.initialText + sessionTranscript.value;
 
         // 实时更新到父组件
-        props.onRealtimeUpdate(transcript.value)
+        props.onRealtimeUpdate(transcript.value);
       }
       else {
         // interim 结果（临时的、未确定的结果）
         // 用于实时预览，但不保存
-        interimText += text
+        interimText += text;
       }
     }
 
@@ -194,106 +194,106 @@ const initRecognition = () => {
       // 对 interim 结果也进行优化（不添加标点）
       const optimizedInterim = optimizer.optimize(interimText, {
         addPunctuation: false,
-      })
+      });
 
       const tempText
-        = props.initialText + sessionTranscript.value + optimizedInterim
-      props.onRealtimeUpdate(tempText)
+        = props.initialText + sessionTranscript.value + optimizedInterim;
+      props.onRealtimeUpdate(tempText);
     }
-  }
+  };
 
-  recognitionRef.value = rec
-}
+  recognitionRef.value = rec;
+};
 
 const start = () => {
-  if (!recognitionRef.value) initRecognition() // 确保初始化
-  if (!recognitionRef.value) return
+  if (!recognitionRef.value) initRecognition(); // 确保初始化
+  if (!recognitionRef.value) return;
   try {
     // 重置会话状态
-    sessionTranscript.value = ''
-    lastFinalTime.value = Date.now()
-    lastProcessedIndex.value = 0 // 重置处理索引
-    optimizer.clearHistory() // 清除优化器历史记录
-    recognitionRef.value.start()
+    sessionTranscript.value = '';
+    lastFinalTime.value = Date.now();
+    lastProcessedIndex.value = 0; // 重置处理索引
+    optimizer.clearHistory(); // 清除优化器历史记录
+    recognitionRef.value.start();
   }
   catch (e) {
-    console.warn('语音识别启动失败:', e)
+    console.warn('语音识别启动失败:', e);
   }
-}
+};
 
 const stop = () => {
-  if (!recognitionRef.value) return
+  if (!recognitionRef.value) return;
   try {
-    recognitionRef.value.stop()
+    recognitionRef.value.stop();
   }
   catch {
     // empty
   }
-}
+};
 
 const toggleListening = () => {
-  if (listening.value) stop()
-  else start()
-}
+  if (listening.value) stop();
+  else start();
+};
 
 const handleKeydown = (e) => {
   // 如果是自动开始模式（PTT），则不处理空格键，交由外部处理松开事件
-  if (props.autoStart && e.code === 'Space') return
+  if (props.autoStart && e.code === 'Space') return;
 
   if (e.code === 'Space') {
-    e.preventDefault() // 防止页面滚动
-    toggleListening()
+    e.preventDefault(); // 防止页面滚动
+    toggleListening();
   }
   else if (e.code === 'Enter') {
-    e.preventDefault()
+    e.preventDefault();
     if (transcript.value.trim()) {
-      stop()
-      props.onConfirm()
+      stop();
+      props.onConfirm();
     }
   }
-}
+};
 
 // 监听职业类型变化，动态更新优化器
 watch(
   () => props.profession,
   (newProfession) => {
     if (newProfession) {
-      optimizer.setProfession(newProfession)
+      optimizer.setProfession(newProfession);
     }
   },
-)
+);
 
 // 监听上下文类型变化，动态更新优化器
 watch(
   () => props.context,
   (newContext) => {
     if (newContext) {
-      optimizer.setContext(newContext)
+      optimizer.setContext(newContext);
     }
   },
-)
+);
 
 onMounted(() => {
-  initRecognition()
-  window.addEventListener('keydown', handleKeydown)
+  initRecognition();
+  window.addEventListener('keydown', handleKeydown);
   if (props.autoStart) {
-    start()
+    start();
   }
-})
+});
 
 onBeforeUnmount(() => {
-  stop()
-  window.removeEventListener('keydown', handleKeydown)
-})
+  stop();
+  window.removeEventListener('keydown', handleKeydown);
+});
 
 const barStyle = (n) => {
-  const delay = (n % 6) * 0.12
-  const height = 6 + (n % 5) * 2
+  const delay = (n % 6) * 0.12;
+  const height = 6 + (n % 5) * 2;
   return {
     animationDelay: `${delay}s`,
     height: `${height}px`,
-  }
-}
+  };
+};
 </script>
 
 <style scoped>

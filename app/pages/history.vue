@@ -261,25 +261,25 @@
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch } from 'vue';
 import {
   getInterviewResumeHistoryAPI,
   getInterviewSpecialHistoryAPI,
   getInterviewBehaviorHistoryAPI,
-} from '@/api/interview'
-import { SERVICE_TAGS } from '@/constants/vip'
-import dayjs from 'dayjs'
-import { navigateTo } from '#imports'
+} from '@/api/interview';
+import { SERVICE_TAGS } from '@/constants/vip';
+import dayjs from 'dayjs';
+import { navigateTo } from '#imports';
 
 definePageMeta({
   middleware: 'auth',
-})
+});
 
 useHead({
   title: '服务记录 - 面试汪',
-})
+});
 
-const { $api } = useNuxtApp()
+const { $api } = useNuxtApp();
 
 // 标签页配置
 const tabs = [
@@ -298,89 +298,89 @@ const tabs = [
     label: '行测 + HR',
     icon: 'i-heroicons-users',
   },
-]
+];
 
 // 状态管理
-const activeTab = ref(SERVICE_TAGS.RESUME)
-const isLoading = ref(false)
-const list = ref([])
-const total = ref(0)
-const page = ref(1)
-const limit = ref(10)
+const activeTab = ref(SERVICE_TAGS.RESUME);
+const isLoading = ref(false);
+const list = ref([]);
+const total = ref(0);
+const page = ref(1);
+const limit = ref(10);
 
 // 当前选中的标签名称
 const currentTabLabel = computed(() => {
-  return tabs.find(t => t.key === activeTab.value)?.label || ''
-})
+  return tabs.find(t => t.key === activeTab.value)?.label || '';
+});
 
 /**
  * 切换标签
  */
 const handleTabChange = (key) => {
-  if (activeTab.value === key) return
-  activeTab.value = key
-  page.value = 1
-  list.value = [] // 切换时清空列表，避免展示旧数据
-  loadData()
-}
+  if (activeTab.value === key) return;
+  activeTab.value = key;
+  page.value = 1;
+  list.value = []; // 切换时清空列表，避免展示旧数据
+  loadData();
+};
 
 /**
  * 切换分页
  */
 const handlePageChange = (newPage) => {
-  page.value = newPage
-  loadData()
-}
+  page.value = newPage;
+  loadData();
+};
 
 /**
  * 加载数据
  */
 const loadData = async () => {
-  isLoading.value = true
+  isLoading.value = true;
   try {
-    let res = null
+    let res = null;
 
     switch (activeTab.value) {
       case SERVICE_TAGS.RESUME:
-        res = await getInterviewResumeHistoryAPI($api, page.value, limit.value)
-        break
+        res = await getInterviewResumeHistoryAPI($api, page.value, limit.value);
+        break;
       case SERVICE_TAGS.SPECIAL:
-        res = await getInterviewSpecialHistoryAPI($api, page.value, limit.value)
-        break
+        res = await getInterviewSpecialHistoryAPI($api, page.value, limit.value);
+        break;
       case SERVICE_TAGS.BEHAVIOR:
         res = await getInterviewBehaviorHistoryAPI(
           $api,
           page.value,
           limit.value,
-        )
-        break
+        );
+        break;
     }
 
     if (res) {
-      list.value = res.records || []
-      total.value = res.total || 0
+      list.value = res.records || [];
+      total.value = res.total || 0;
     }
   }
   catch (error) {
-    console.error('获取历史记录失败', error)
-    list.value = []
-    total.value = 0
+    console.error('获取历史记录失败', error);
+    list.value = [];
+    total.value = 0;
   }
   finally {
-    isLoading.value = false
+    isLoading.value = false;
   }
-}
+};
 
 // 初始加载
-loadData()
+loadData();
 
 /**
  * 格式化日期
  */
 const formatDate = (date) => {
-  if (!date) return ''
-  return dayjs(date).format('YYYY-MM-DD HH:mm')
-}
+  if (!date) return '';
+  return dayjs(date).format('YYYY-MM-DD HH:mm');
+};
 
 /**
  * 查看详情
@@ -390,10 +390,10 @@ const handleView = (record) => {
     // 动态传递当前的 serviceType
     navigateTo(
       `/interview?serviceType=${activeTab.value}&history=true&resultId=${record.resultId}`,
-    )
+    );
   }
   else {
-    console.warn('记录缺少 resultId', record)
+    console.warn('记录缺少 resultId', record);
   }
-}
+};
 </script>

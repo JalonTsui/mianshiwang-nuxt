@@ -171,82 +171,82 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue'
-import { useUserStore } from '@/stores/user'
-import UploadResumeModal from '@/components/profile/UploadResumeModal.vue'
-import { getResumeListAPI, deleteResumeAPI } from '@/api/resume'
-import dayjs from 'dayjs'
-import { useInterviewStore } from '@/stores/interview'
-import { useGlobalModal } from '@/composables/useGlobalModal'
-import { useToast } from '#imports'
-import { MAX_RESUME_COUNT } from '@/constants'
+import { ref, computed, watch, onMounted } from 'vue';
+import { useUserStore } from '@/stores/user';
+import UploadResumeModal from '@/components/profile/UploadResumeModal.vue';
+import { getResumeListAPI, deleteResumeAPI } from '@/api/resume';
+import dayjs from 'dayjs';
+import { useInterviewStore } from '@/stores/interview';
+import { useGlobalModal } from '@/composables/useGlobalModal';
+import { useToast } from '#imports';
+import { MAX_RESUME_COUNT } from '@/constants';
 
 const props = defineProps({
   modelValue: {
     type: [String, Number, Object],
     default: null,
   },
-})
+});
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue']);
 
-const globalModal = useGlobalModal()
-const toast = useToast()
-const userStore = useUserStore()
-const interviewStore = useInterviewStore()
-const { $api } = useNuxtApp()
-const config = useRuntimeConfig()
+const globalModal = useGlobalModal();
+const toast = useToast();
+const userStore = useUserStore();
+const interviewStore = useInterviewStore();
+const { $api } = useNuxtApp();
+const config = useRuntimeConfig();
 
-const isUploadResumeModalVisible = ref(false)
+const isUploadResumeModalVisible = ref(false);
 
 // 预览相关
-const previewModal = ref(false)
-const previewResume = ref(null)
+const previewModal = ref(false);
+const previewResume = ref(null);
 
 // 初始化时加载简历列表
 onMounted(async () => {
-  const res = await getResumeListAPI($api)
-  userStore.resumes = res || []
-})
+  const res = await getResumeListAPI($api);
+  userStore.resumes = res || [];
+});
 
 // 格式化日期
 const formatDate = (date) => {
-  if (!date) return ''
-  return dayjs(date).format('YYYY-MM-DD')
-}
+  if (!date) return '';
+  return dayjs(date).format('YYYY-MM-DD');
+};
 
 // 选择简历
 const selectResume = (resume) => {
-  interviewStore.resumeId = resume.resumeId
-  interviewStore.resumeText = '' // 清空手动输入
+  interviewStore.resumeId = resume.resumeId;
+  interviewStore.resumeText = ''; // 清空手动输入
   emit('update:modelValue', {
     type: 'resume',
     resumeId: resume.resumeId,
     resume: resume,
-  })
-}
+  });
+};
 
 // 手动输入变化
 const handleTextChange = (value) => {
   if (value.trim()) {
-    interviewStore.resumeId = null // 清空选择的简历
+    interviewStore.resumeId = null; // 清空选择的简历
     emit('update:modelValue', {
       type: 'text',
       text: value.trim(),
-    })
+    });
   }
   else {
-    emit('update:modelValue', null)
+    emit('update:modelValue', null);
   }
-}
+};
 
-const deleteIndex = ref(-1)
-const deleteResume = ref(null)
+const deleteIndex = ref(-1);
+const deleteResume = ref(null);
 
 // 删除简历
 const handleDelete = (index, resume) => {
-  deleteIndex.value = index
-  deleteResume.value = resume
+  deleteIndex.value = index;
+  deleteResume.value = resume;
 
   globalModal.showModal({
     title: '确认删除',
@@ -259,77 +259,77 @@ const handleDelete = (index, resume) => {
       },
       { label: '确定删除', color: 'error', onClick: confirmDelete },
     ],
-  })
-}
+  });
+};
 
 // 确认删除
 const confirmDelete = async () => {
-  const res = await deleteResumeAPI($api, deleteResume.value.resumeId)
+  const res = await deleteResumeAPI($api, deleteResume.value.resumeId);
   if (res) {
     toast.add({
       title: '删除成功',
       color: 'success',
-    })
-    userStore.resumes.splice(deleteIndex.value, 1)
-    deleteIndex.value = -1
-    deleteResume.value = null
+    });
+    userStore.resumes.splice(deleteIndex.value, 1);
+    deleteIndex.value = -1;
+    deleteResume.value = null;
   }
-}
+};
 
 // 预览简历
 const handlePreview = (resume) => {
   // 判断是否为用户单独上传的简历
   if (!resume.isJianLiWang) {
-    previewResume.value = resume
-    previewModal.value = true
-    return
+    previewResume.value = resume;
+    previewModal.value = true;
+    return;
   }
 
   // 简历汪简历：拼接预览地址
   previewResume.value = {
     ...resume,
     resumeUrl: `${config.public.resumePreviewUrl}edit?id=${resume.resumeId}&template=${resume.templateName}&token=${userStore.token}`,
-  }
-  previewModal.value = true
-}
+  };
+  previewModal.value = true;
+};
 
 // 预览标题
 const previewTitle = computed(() => {
-  if (!previewResume.value) return '简历预览'
+  if (!previewResume.value) return '简历预览';
 
   if (!previewResume.value.isJianLiWang) {
-    return previewResume.value?.resumeName
+    return previewResume.value?.resumeName;
   }
 
-  return previewResume.value?.resumeName + '（支持在线修改，可同步生效）'
-})
+  return previewResume.value?.resumeName + '（支持在线修改，可同步生效）';
+});
 
 // 简历上传成功
 const handleResumeUploaded = async () => {
-  const res = await getResumeListAPI($api)
-  userStore.resumes = res || []
-  isUploadResumeModalVisible.value = false
-}
+  const res = await getResumeListAPI($api);
+  userStore.resumes = res || [];
+  isUploadResumeModalVisible.value = false;
+};
 
 // 监听外部值变化
 watch(
   () => props.modelValue,
   (newValue) => {
     if (!newValue) {
-      return
+      return;
     }
 
     if (newValue.type === 'text') {
-      interviewStore.resumeText = newValue.text || ''
-      interviewStore.resumeId = null
+      interviewStore.resumeText = newValue.text || '';
+      interviewStore.resumeId = null;
     }
     else if (newValue.type === 'resume') {
-      interviewStore.resumeId = newValue.resumeId
-      interviewStore.resumeText = ''
+      interviewStore.resumeId = newValue.resumeId;
+      interviewStore.resumeText = '';
     }
   },
   { immediate: true },
-)
+);
 </script>
 
 <style scoped></style>

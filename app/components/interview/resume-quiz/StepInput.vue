@@ -260,10 +260,10 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import { useInterviewStore } from '@/stores/interview'
-import { useToast } from '#imports'
-import { MIN_JD_LENGTH, MAX_JD_LENGTH } from '@/constants'
+import { computed } from 'vue';
+import { useInterviewStore } from '@/stores/interview';
+import { useToast } from '#imports';
+import { MIN_JD_LENGTH, MAX_JD_LENGTH } from '@/constants';
 
 const props = defineProps({
   serviceType: {
@@ -271,13 +271,13 @@ const props = defineProps({
     default: 'resume', // 'resume' | 'special' | 'behavior'
     validator: value => ['resume', 'special', 'behavior'].includes(value),
   },
-})
+});
 
-const emit = defineEmits(['submit'])
+const emit = defineEmits(['submit']);
 
-const interviewStore = useInterviewStore()
+const interviewStore = useInterviewStore();
 
-const toast = useToast()
+const toast = useToast();
 
 // 服务类型配置
 const SERVICE_CONFIGS = {
@@ -344,12 +344,12 @@ const SERVICE_CONFIGS = {
     buttonColor: 'primary',
     consumeText: '行测+HR权益',
   },
-}
+};
 
 // 根据服务类型获取配置
 const serviceConfig = computed(() => {
-  return SERVICE_CONFIGS[props.serviceType] || SERVICE_CONFIGS.resume
-})
+  return SERVICE_CONFIGS[props.serviceType] || SERVICE_CONFIGS.resume;
+});
 
 /**
  * 提交押题
@@ -364,8 +364,8 @@ const handleSubmit = () => {
       title: '请填写薪资范围',
       description: '以便生成更加准确的服务数据',
       color: 'error',
-    })
-    return
+    });
+    return;
   }
 
   // JD 字数判断 50 ~ 800 字之间
@@ -377,10 +377,10 @@ const handleSubmit = () => {
       title: '请填写更加详细的岗位职责（JD）',
       description: '以便生成更加准确的服务数据（最少 50 字）',
       color: 'error',
-    })
-    return
+    });
+    return;
   }
 
-  emit('submit')
-}
+  emit('submit');
+};
 </script>

@@ -11,8 +11,8 @@ export const createOrderAPI = ($api, body) => {
   return $api(`/payment/order`, {
     method: 'POST',
     body,
-  })
-}
+  });
+};
 
 /**
  * 查询订单支付状态
@@ -23,5 +23,5 @@ export const queryOrderStatusAPI = ($api, body) => {
   return $api(`/payment/order/status`, {
     method: 'POST',
     body,
-  })
-}
+  });
+};

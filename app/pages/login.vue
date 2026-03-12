@@ -67,37 +67,37 @@
 </template>
 
 <script setup>
-import { useHead, useSeoMeta, useToast } from '#imports'
-import LoginPitch from '../components/login/LoginPitch.vue'
-import LoginWeChatPanel from '../components/login/LoginWeChatPanel.vue'
-import LoginFlowCard from '../components/login/LoginFlowCard.vue'
+import { useHead, useSeoMeta, useToast } from '#imports';
+import LoginPitch from '../components/login/LoginPitch.vue';
+import LoginWeChatPanel from '../components/login/LoginWeChatPanel.vue';
+import LoginFlowCard from '../components/login/LoginFlowCard.vue';
 
 definePageMeta({
   layout: 'auth',
-})
+});
 
 useHead({
   title: '登录面试汪 - AI 面试平台',
   bodyAttrs: {
     class: 'bg-neutral-900',
   },
-})
+});
 
 useSeoMeta({
   title: '登录面试汪 - AI 面试平台',
   description:
 		'通过微信扫码或微信快速登录面试汪，继续你的 AI 模拟面试训练，获取针对岗位的实时反馈与结构化评估。',
-})
+});
 
-const toast = useToast()
+const toast = useToast();
 
 const handleQrRefresh = () => {
   toast.add({
     title: '二维码已更新',
     description: '请使用微信「扫一扫」再次尝试登录。',
     color: 'primary',
-  })
-}
+  });
+};
 </script>
 
 <style scoped>

@@ -1,4 +1,4 @@
-import { ref, computed } from 'vue'
+import { ref, computed } from 'vue';
 
 /**
  * 语音合成 Composable
@@ -6,22 +6,22 @@ import { ref, computed } from 'vue'
  */
 export const useSpeechSynthesis = () => {
   // 是否启用语音
-  const isEnabled = ref(true)
+  const isEnabled = ref(true);
   // 是否正在朗读
-  const isSpeaking = ref(false)
+  const isSpeaking = ref(false);
   // 当前朗读队列
-  const speechQueue = ref([])
+  const speechQueue = ref([]);
   // 已朗读的文本缓存（用于去重）
-  const spokenTextCache = ref(new Set())
+  const spokenTextCache = ref(new Set());
   // 当前正在处理的文本片段
-  const currentFragment = ref('')
+  const currentFragment = ref('');
 
   /**
    * 检查浏览器是否支持语音合成
    */
   const isSupported = computed(() => {
-    return typeof window !== 'undefined' && 'speechSynthesis' in window
-  })
+    return typeof window !== 'undefined' && 'speechSynthesis' in window;
+  });
 
   /**
    * 从文本中提取完整的句子
@@ -29,7 +29,7 @@ export const useSpeechSynthesis = () => {
    * @returns {Array} - 句子数组
    */
   const extractSentences = (text) => {
-    if (!text) return []
+    if (!text) return [];
 
     // 按照中文标点符号分割句子
     const sentences = text
@@ -37,15 +37,15 @@ export const useSpeechSynthesis = () => {
       .reduce((acc, part, index, array) => {
         // 如果是标点符号，与前一个句子合并
         if (index % 2 === 0 && part.trim()) {
-          const punctuation = array[index + 1] || ''
-          acc.push(part.trim() + punctuation)
+          const punctuation = array[index + 1] || '';
+          acc.push(part.trim() + punctuation);
         }
-        return acc
+        return acc;
       }, [])
-      .filter(s => s.trim().length > 0)
+      .filter(s => s.trim().length > 0);
 
-    return sentences
-  }
+    return sentences;
+  };
 
   /**
    * 朗读单个句子
@@ -53,69 +53,69 @@ export const useSpeechSynthesis = () => {
    */
   const speakSentence = (sentence) => {
     if (!isSupported.value || !isEnabled.value || !sentence.trim()) {
-      return
+      return;
     }
 
     return new Promise((resolve, reject) => {
       try {
-        const utterance = new SpeechSynthesisUtterance(sentence)
+        const utterance = new SpeechSynthesisUtterance(sentence);
 
         // 设置语音参数
-        utterance.lang = 'zh-CN' // 中文
+        utterance.lang = 'zh-CN'; // 中文
         // const voices = window.speechSynthesis.getVoices()
         // utterance.voice = voices.find((voice) => voice.lang === 'zh-CN') // 选择中文的语音
-        utterance.rate = 1.1 // 语速（0.1-10，默认1）
-        utterance.pitch = 1 // 音调（0-2，默认1）
-        utterance.volume = 1 // 音量（0-1，默认1）
+        utterance.rate = 1.1; // 语速（0.1-10，默认1）
+        utterance.pitch = 1; // 音调（0-2，默认1）
+        utterance.volume = 1; // 音量（0-1，默认1）
 
         // 事件监听
         utterance.onstart = () => {
-          isSpeaking.value = true
-        }
+          isSpeaking.value = true;
+        };
 
         utterance.onend = () => {
-          isSpeaking.value = false
-          resolve()
-        }
+          isSpeaking.value = false;
+          resolve();
+        };
 
         utterance.onerror = (event) => {
-          console.error('语音合成错误:', event)
-          isSpeaking.value = false
-          reject(event)
-        }
+          console.error('语音合成错误:', event);
+          isSpeaking.value = false;
+          reject(event);
+        };
 
         // 开始朗读
-        window.speechSynthesis.speak(utterance)
+        window.speechSynthesis.speak(utterance);
       }
       catch (error) {
-        console.error('创建语音合成失败:', error)
-        reject(error)
+        console.error('创建语音合成失败:', error);
+        reject(error);
       }
-    })
-  }
+    });
+  };
 
   /**
    * 处理队列中的语音任务
    */
   const processQueue = async () => {
     if (speechQueue.value.length === 0 || !isEnabled.value) {
-      return
+      return;
     }
 
-    const sentence = speechQueue.value.shift()
+    const sentence = speechQueue.value.shift();
 
     try {
-      await speakSentence(sentence)
+      await speakSentence(sentence);
     }
     catch (error) {
-      console.error('朗读失败:', error)
+      console.error('朗读失败:', error);
     }
 
     // 继续处理队列中的下一个
     if (speechQueue.value.length > 0) {
-      processQueue()
+      processQueue();
     }
-  }
+  };
 
   /**
    * 处理流式文本，实时提取并朗读句子
@@ -123,98 +123,98 @@ export const useSpeechSynthesis = () => {
    * @param {boolean} isFinal - 是否是最终文本
    */
   const handleStreamText = (streamText, isFinal = false) => {
-    if (!isEnabled.value || !streamText) return
+    if (!isEnabled.value || !streamText) return;
 
     // 累积当前片段
-    currentFragment.value += streamText
+    currentFragment.value += streamText;
 
     // 提取完整句子
-    const sentences = extractSentences(currentFragment.value)
+    const sentences = extractSentences(currentFragment.value);
 
     if (sentences.length > 0) {
       // 如果不是最终文本，保留最后一个不完整的片段
-      const sentencesToSpeak = isFinal ? sentences : sentences.slice(0, -1)
-      const remaining = isFinal ? '' : sentences[sentences.length - 1] || ''
+      const sentencesToSpeak = isFinal ? sentences : sentences.slice(0, -1);
+      const remaining = isFinal ? '' : sentences[sentences.length - 1] || '';
 
       // 将新句子加入队列（去重）
       sentencesToSpeak.forEach((sentence) => {
-        const normalized = sentence.trim()
+        const normalized = sentence.trim();
         if (normalized && !spokenTextCache.value.has(normalized)) {
-          spokenTextCache.value.add(normalized)
-          speechQueue.value.push(normalized)
+          spokenTextCache.value.add(normalized);
+          speechQueue.value.push(normalized);
         }
-      })
+      });
 
       // 更新当前片段为剩余未处理的部分
-      currentFragment.value = remaining
+      currentFragment.value = remaining;
 
       // 如果队列有内容且当前没在朗读，开始处理
       if (speechQueue.value.length > 0 && !isSpeaking.value) {
-        processQueue()
+        processQueue();
       }
     }
 
     // 如果是最终文本且有剩余片段，也朗读出来
     if (isFinal && currentFragment.value.trim()) {
-      const lastFragment = currentFragment.value.trim()
+      const lastFragment = currentFragment.value.trim();
       if (!spokenTextCache.value.has(lastFragment)) {
-        spokenTextCache.value.add(lastFragment)
-        speechQueue.value.push(lastFragment)
+        spokenTextCache.value.add(lastFragment);
+        speechQueue.value.push(lastFragment);
         if (!isSpeaking.value) {
-          processQueue()
+          processQueue();
         }
       }
-      currentFragment.value = ''
+      currentFragment.value = '';
     }
-  }
+  };
 
   /**
    * 停止所有语音朗读
    */
   const stop = () => {
     if (isSupported.value) {
-      window.speechSynthesis.cancel()
-      speechQueue.value = []
-      isSpeaking.value = false
+      window.speechSynthesis.cancel();
+      speechQueue.value = [];
+      isSpeaking.value = false;
     }
-  }
+  };
 
   /**
    * 暂停语音朗读
    */
   const pause = () => {
     if (isSupported.value) {
-      window.speechSynthesis.pause()
+      window.speechSynthesis.pause();
     }
-  }
+  };
 
   /**
    * 恢复语音朗读
    */
   const resume = () => {
     if (isSupported.value) {
-      window.speechSynthesis.resume()
+      window.speechSynthesis.resume();
     }
-  }
+  };
 
   /**
    * 切换启用状态
    */
   const toggle = () => {
-    isEnabled.value = !isEnabled.value
+    isEnabled.value = !isEnabled.value;
     if (!isEnabled.value) {
-      stop()
+      stop();
     }
-  }
+  };
 
   /**
    * 重置状态（开始新的会话时调用）
    */
   const reset = () => {
-    stop()
-    spokenTextCache.value.clear()
-    currentFragment.value = ''
-  }
+    stop();
+    spokenTextCache.value.clear();
+    currentFragment.value = '';
+  };
 
   return {
     // 状态
@@ -229,5 +229,5 @@ export const useSpeechSynthesis = () => {
     resume,
     toggle,
     reset,
-  }
-}
+  };
+};

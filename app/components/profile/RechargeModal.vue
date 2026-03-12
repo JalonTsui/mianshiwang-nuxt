@@ -329,9 +329,9 @@
 </template>
 
 <script setup>
-import { ref, watch, computed, onUnmounted, onMounted } from 'vue'
-import QRCode from 'qrcode'
-import { useToast } from '#imports'
+import { ref, watch, computed, onUnmounted, onMounted } from 'vue';
+import QRCode from 'qrcode';
+import { useToast } from '#imports';
 import {
   rechargePlans,
   paymentMethods,
@@ -339,36 +339,36 @@ import {
   redeemServices,
   REDEEM_COST,
   CUSTOM_RECHARGE_ID,
-} from '@/constants/vip'
-import { createOrderAPI, queryOrderStatusAPI } from '@/api/payment'
-import { useUserStore } from '@/stores/user'
+} from '@/constants/vip';
+import { createOrderAPI, queryOrderStatusAPI } from '@/api/payment';
+import { useUserStore } from '@/stores/user';
 
 const props = defineProps({
   open: {
     type: Boolean,
     default: false,
   },
-})
+});
 
-const { $api } = useNuxtApp()
+const { $api } = useNuxtApp();
 
-const emit = defineEmits(['update:open', 'recharge'])
+const emit = defineEmits(['update:open', 'recharge']);
 
-const userStore = useUserStore()
+const userStore = useUserStore();
 
-const toast = useToast()
-const loading = ref(false)
-const paymentSuccess = ref(false)
+const toast = useToast();
+const loading = ref(false);
+const paymentSuccess = ref(false);
 
 // 支持自定义充值，key === custom
-const selectedPlanId = ref('pro')
-const selectedPayment = ref('wechat')
-const customAmount = ref('')
+const selectedPlanId = ref('pro');
+const selectedPayment = ref('wechat');
+const customAmount = ref('');
 
 const isOpen = computed({
   get: () => props.open,
   set: value => emit('update:open', value),
-})
+});
 
 /**
  * 获取当前选择的套餐
@@ -377,7 +377,7 @@ const isOpen = computed({
  * @returns {object} 当前选择的套餐对象
  */
 const selectedPlan = computed(() => {
-  const res = rechargePlans.find(plan => plan.id === selectedPlanId.value)
+  const res = rechargePlans.find(plan => plan.id === selectedPlanId.value);
   if (!res) {
     // 表示为自定义充值
     return {
@@ -391,66 +391,66 @@ const selectedPlan = computed(() => {
       validDays: 0,
       perks: [],
       paymentMethod: CUSTOM_RECHARGE_ID,
-    }
+    };
   }
-  return res
-})
+  return res;
+});
 
 const selectedPaymentInfo = computed(() =>
   paymentMethods.find(method => method.id === selectedPayment.value),
-)
+);
 
 // 定时查询订单状态的定时器
-let interval = null
+let interval = null;
 
 // 监听弹窗打开，重置表单
 watch(isOpen, (open) => {
   if (open) {
-    order.value = null
-    selectedPlanId.value = 'pro'
-    selectedPayment.value = 'wechat'
-    loading.value = false
-    paymentSuccess.value = false
-    customAmount.value = ''
+    order.value = null;
+    selectedPlanId.value = 'pro';
+    selectedPayment.value = 'wechat';
+    loading.value = false;
+    paymentSuccess.value = false;
+    customAmount.value = '';
     // 生成订单二维码
-    generateOrderQRCode()
+    generateOrderQRCode();
     // 定时查询订单状态
-    interval = setInterval(queryOrderStatus, 3000)
+    interval = setInterval(queryOrderStatus, 3000);
   }
   else {
-    handleClose()
+    handleClose();
   }
-})
+});
 
 const handlePlanSelect = (planId) => {
-  selectedPlanId.value = planId
-}
+  selectedPlanId.value = planId;
+};
 
 const handlePaymentSelect = (methodId) => {
-  selectedPayment.value = methodId
-}
+  selectedPayment.value = methodId;
+};
 
 const handleCustomRecharge = async () => {
-  const amount = Number(customAmount.value) || 0
+  const amount = Number(customAmount.value) || 0;
   if (!amount || amount < 1 || amount > 10000) {
     toast.add({
       title: '请输入 1-10000 的旺旺币数量',
       color: 'warning',
-    })
-    return
+    });
+    return;
   }
 
   // 修改 selectedPlanId 为 custom
-  selectedPlanId.value = CUSTOM_RECHARGE_ID
-}
+  selectedPlanId.value = CUSTOM_RECHARGE_ID;
+};
 
 // 订单对象
-const order = ref(null)
+const order = ref(null);
 // 生成订单二维码，监听 selectedPlan 变化
 const generateOrderQRCode = async () => {
   try {
-    loading.value = true
-    paymentSuccess.value = false
+    loading.value = true;
+    paymentSuccess.value = false;
     const req = {
       amount: selectedPlan.value.price,
       description: selectedPlan.value.description,
@@ -458,55 +458,55 @@ const generateOrderQRCode = async () => {
       planId: selectedPlan.value.id,
       planName: selectedPlan.value.name,
       source: 'web',
-    }
+    };
 
-    order.value = await createOrderAPI($api, req)
+    order.value = await createOrderAPI($api, req);
 
     // 处理订单二维码
-    const qrcode = await QRCode.toDataURL(order.value.codeUrl)
-    order.value.qrcode = qrcode
+    const qrcode = await QRCode.toDataURL(order.value.codeUrl);
+    order.value.qrcode = qrcode;
   }
   catch (error) {
-    console.error('生成订单二维码失败:', error)
+    console.error('生成订单二维码失败:', error);
     toast.add({
       title: '生成二维码失败，请重试',
       color: 'error',
-    })
-    order.value = null
+    });
+    order.value = null;
   }
   finally {
-    loading.value = false
+    loading.value = false;
   }
-}
+};
 
-watch(selectedPlan, generateOrderQRCode)
-watch(selectedPayment, generateOrderQRCode)
+watch(selectedPlan, generateOrderQRCode);
+watch(selectedPayment, generateOrderQRCode);
 
 // 常见定时查询器，每 4 秒查询一次
 const queryOrderStatus = async () => {
-  if (!order.value || paymentSuccess.value) return
+  if (!order.value || paymentSuccess.value) return;
   const res = await queryOrderStatusAPI($api, {
     orderId: order.value.orderId,
     channel: selectedPayment.value,
-  })
+  });
 
   // 用户支付成功
   if (res.success) {
-    paymentSuccess.value = true
-    emit('recharge')
+    paymentSuccess.value = true;
+    emit('recharge');
     toast.add({
       title: '支付成功',
       color: 'success',
-    })
+    });
   }
-}
+};
 
 /**
  * 关闭弹窗，清除定时器
  */
 const handleClose = () => {
-  interval && clearInterval(interval)
-}
+  interval && clearInterval(interval);
+};
 
 // TODO：实现旺旺币充值功能
 // TODO：实现旺旺币兑换功能

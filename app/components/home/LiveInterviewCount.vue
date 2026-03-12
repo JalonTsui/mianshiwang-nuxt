@@ -65,65 +65,65 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { useNuxtApp } from '#imports'
-import { getMockInterviewCountAPI } from '@/api/admin'
+import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { useNuxtApp } from '#imports';
+import { getMockInterviewCountAPI } from '@/api/admin';
 
-const { $api } = useNuxtApp()
+const { $api } = useNuxtApp();
 
-const count = ref(null)
-const countUpdated = ref(false)
+const count = ref(null);
+const countUpdated = ref(false);
 
 // 获取数据
 const fetchData = async () => {
   try {
-    const response = await getMockInterviewCountAPI($api)
-    const newCount = response.count
+    const response = await getMockInterviewCountAPI($api);
+    const newCount = response.count;
 
     // 如果数字发生变化，触发更新动画
     if (count.value !== null && count.value !== newCount) {
-      countUpdated.value = true
+      countUpdated.value = true;
       setTimeout(() => {
-        countUpdated.value = false
-      }, 600)
+        countUpdated.value = false;
+      }, 600);
     }
 
-    count.value = newCount
+    count.value = newCount;
   }
   catch (err) {
-    console.error('获取模拟面试人数失败:', err)
+    console.error('获取模拟面试人数失败:', err);
   }
-}
+};
 
 // 自动刷新定时器
-let refreshTimer = null
+let refreshTimer = null;
 
 // 启动自动刷新（每30秒刷新一次）
 const startAutoRefresh = () => {
   if (refreshTimer) {
-    clearInterval(refreshTimer)
+    clearInterval(refreshTimer);
   }
   refreshTimer = setInterval(() => {
-    fetchData()
-  }, 30000) // 30秒
-}
+    fetchData();
+  }, 30000); // 30秒
+};
 
 // 停止自动刷新
 const stopAutoRefresh = () => {
   if (refreshTimer) {
-    clearInterval(refreshTimer)
-    refreshTimer = null
+    clearInterval(refreshTimer);
+    refreshTimer = null;
   }
-}
+};
 
 onMounted(() => {
-  fetchData()
-  startAutoRefresh()
-})
+  fetchData();
+  startAutoRefresh();
+});
 
 onBeforeUnmount(() => {
-  stopAutoRefresh()
-})
+  stopAutoRefresh();
+});
 </script>
 
 <style scoped>

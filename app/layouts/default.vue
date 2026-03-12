@@ -217,52 +217,52 @@
 </template>
 
 <script setup>
-import { useUIStore } from '@/stores/ui'
-import { navigateTo, useToast } from '#imports'
-import wechatQRCode from '@/assets/imgs/sunday-gong-zhong-hao.png'
+import { useUIStore } from '@/stores/ui';
+import { navigateTo, useToast } from '#imports';
+import wechatQRCode from '@/assets/imgs/sunday-gong-zhong-hao.png';
 
-const toaster = { position: 'top-right' }
-const uiStore = useUIStore()
-const toast = useToast()
+const toaster = { position: 'top-right' };
+const uiStore = useUIStore();
+const toast = useToast();
 
-const wechatId = 'LGD_Sunday'
+const wechatId = 'LGD_Sunday';
 
 // 复制微信号到剪贴板
 const copyWeChat = async () => {
   try {
-    await navigator.clipboard.writeText(wechatId)
+    await navigator.clipboard.writeText(wechatId);
     toast.add({
       title: '复制成功',
       description: '微信号已复制到剪贴板',
       color: 'green',
-    })
+    });
   }
   catch (err) {
     // 降级方案
-    const textArea = document.createElement('textarea')
-    textArea.value = wechatId
-    textArea.style.position = 'fixed'
-    textArea.style.opacity = '0'
-    document.body.appendChild(textArea)
-    textArea.select()
+    const textArea = document.createElement('textarea');
+    textArea.value = wechatId;
+    textArea.style.position = 'fixed';
+    textArea.style.opacity = '0';
+    document.body.appendChild(textArea);
+    textArea.select();
     try {
-      document.execCommand('copy')
+      document.execCommand('copy');
       toast.add({
         title: '复制成功',
         description: '微信号已复制到剪贴板',
         color: 'green',
-      })
+      });
     }
     catch (fallbackErr) {
       toast.add({
         title: '复制失败',
         description: '请手动复制：' + wechatId,
         color: 'red',
-      })
+      });
     }
-    document.body.removeChild(textArea)
+    document.body.removeChild(textArea);
   }
-}
+};
 </script>
 
 <style scoped></style>

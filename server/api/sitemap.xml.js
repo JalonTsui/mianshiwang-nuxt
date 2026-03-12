@@ -16,8 +16,8 @@
  */
 
 export default defineEventHandler((event) => {
-  const siteUrl = 'https://mianshiwangoffer.com'
-  const currentDate = new Date().toISOString().split('T')[0]
+  const siteUrl = 'https://mianshiwangoffer.com';
+  const currentDate = new Date().toISOString().split('T')[0];
 
   // 定义网站的所有页面
   // priority: 0.0-1.0，表示页面的重要程度
@@ -93,7 +93,7 @@ export default defineEventHandler((event) => {
       priority: 0.5,
       mobile: true,
     },
-  ]
+  ];
 
   // 如果有动态内容（如博客文章、新闻等），可以在这里从数据库读取并添加
   // 例如：
@@ -109,14 +109,14 @@ export default defineEventHandler((event) => {
   // })
 
   // 生成 XML
-  const xml = generateSitemapXML(pages, siteUrl)
+  const xml = generateSitemapXML(pages, siteUrl);
 
   // 设置响应头
-  event.node.res.setHeader('Content-Type', 'application/xml; charset=utf-8')
-  event.node.res.setHeader('Cache-Control', 'public, max-age=3600') // 缓存1小时
+  event.node.res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  event.node.res.setHeader('Cache-Control', 'public, max-age=3600'); // 缓存1小时
 
-  return xml
-})
+  return xml;
+});
 
 /**
  * 生成 Sitemap XML
@@ -124,37 +124,37 @@ export default defineEventHandler((event) => {
 function generateSitemapXML(pages, siteUrl) {
   const urls = pages
     .map((page) => {
-      const url = `${siteUrl}${page.loc}`
-      let xml = '    <url>\n'
-      xml += `        <loc>${escapeXml(url)}</loc>\n`
-      xml += `        <lastmod>${page.lastmod}</lastmod>\n`
-      xml += `        <changefreq>${page.changefreq}</changefreq>\n`
-      xml += `        <priority>${page.priority}</priority>\n`
+      const url = `${siteUrl}${page.loc}`;
+      let xml = '    <url>\n';
+      xml += `        <loc>${escapeXml(url)}</loc>\n`;
+      xml += `        <lastmod>${page.lastmod}</lastmod>\n`;
+      xml += `        <changefreq>${page.changefreq}</changefreq>\n`;
+      xml += `        <priority>${page.priority}</priority>\n`;
 
       // 移动端标记（Google 移动优先索引）
       if (page.mobile) {
-        xml += '        <mobile:mobile/>\n'
+        xml += '        <mobile:mobile/>\n';
       }
 
       // 如果有图片，可以添加图片信息
       if (page.images && page.images.length > 0) {
         page.images.forEach((image) => {
-          xml += '        <image:image>\n'
-          xml += `            <image:loc>${escapeXml(image.url)}</image:loc>\n`
+          xml += '        <image:image>\n';
+          xml += `            <image:loc>${escapeXml(image.url)}</image:loc>\n`;
           if (image.title) {
-            xml += `            <image:title>${escapeXml(image.title)}</image:title>\n`
+            xml += `            <image:title>${escapeXml(image.title)}</image:title>\n`;
           }
           if (image.caption) {
-            xml += `            <image:caption>${escapeXml(image.caption)}</image:caption>\n`
+            xml += `            <image:caption>${escapeXml(image.caption)}</image:caption>\n`;
           }
-          xml += '        </image:image>\n'
-        })
+          xml += '        </image:image>\n';
+        });
       }
 
-      xml += '    </url>'
-      return xml
+      xml += '    </url>';
+      return xml;
     })
-    .join('\n')
+    .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -166,7 +166,7 @@ function generateSitemapXML(pages, siteUrl) {
 
 ${urls}
 
-</urlset>`
+</urlset>`;
 }
 
 /**
@@ -178,5 +178,5 @@ function escapeXml(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;')
+    .replace(/'/g, '&apos;');
 }

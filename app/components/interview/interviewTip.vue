@@ -56,5 +56,5 @@ defineProps({
     type: Number,
     default: 60,
   },
-})
+});
 </script>

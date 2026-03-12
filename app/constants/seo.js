@@ -55,7 +55,7 @@ export const SEO = {
   googleVerification: 'AGuYDOPXYXlsuFtFtW-AoibR4JrW8AnoRGmvoD2Gb_w', // Google Search Console 验证码
   bingVerification: 'B30BA2B4BE274FC862D5D489A48B7EC0', // Bing Webmaster 验证码
   so360Verification: '8d732d5c4e2d72ea393735ddbc0286ed', // 360搜索站长验证码
-}
+};
 
 // ==================== 辅助函数 ====================
 
@@ -66,13 +66,13 @@ export const SEO = {
  * @returns {string} 绝对URL
  */
 export const absoluteUrl = (path, base = SEO.siteUrl) => {
-  if (!path) return base
-  if (path.startsWith('http://') || path.startsWith('https://')) return path
+  if (!path) return base;
+  if (path.startsWith('http://') || path.startsWith('https://')) return path;
   // 确保 base 没有尾部斜杠，path 有前导斜杠
-  const cleanBase = base.replace(/\/$/, '')
-  const cleanPath = path.startsWith('/') ? path : `/${path}`
-  return `${cleanBase}${cleanPath}`
-}
+  const cleanBase = base.replace(/\/$/, '');
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  return `${cleanBase}${cleanPath}`;
+};
 
 /**
  * 生成页面标题
@@ -81,9 +81,9 @@ export const absoluteUrl = (path, base = SEO.siteUrl) => {
  * @returns {string} 完整标题
  */
 export const generateTitle = (pageTitle, withSuffix = true) => {
-  if (!pageTitle) return SEO.defaultTitle
-  return withSuffix ? `${pageTitle} - ${SEO.siteName}` : pageTitle
-}
+  if (!pageTitle) return SEO.defaultTitle;
+  return withSuffix ? `${pageTitle} - ${SEO.siteName}` : pageTitle;
+};
 
 /**
  * 限制描述长度
@@ -92,10 +92,10 @@ export const generateTitle = (pageTitle, withSuffix = true) => {
  * @returns {string} 截取后的描述
  */
 export const truncateDescription = (description, maxLength = 160) => {
-  if (!description) return SEO.defaultDescription
-  if (description.length <= maxLength) return description
-  return description.substring(0, maxLength - 3) + '...'
-}
+  if (!description) return SEO.defaultDescription;
+  if (description.length <= maxLength) return description;
+  return description.substring(0, maxLength - 3) + '...';
+};
 
 // ==================== 页面配置预设 ====================
 
@@ -136,7 +136,7 @@ export const PAGE_SEO_CONFIG = {
     description: '联系面试汪团队，获取技术支持或商务合作。',
     keywords: '联系我们,客服支持,商务合作',
   },
-}
+};
 
 // ==================== 结构化数据 (JSON-LD Schema) ====================
 
@@ -160,7 +160,7 @@ export const jsonLdWebsite = (seo = SEO) => ({
     },
     'query-input': 'required name=search_term_string',
   },
-})
+});
 
 /**
  * 生成 Organization 结构化数据
@@ -192,7 +192,7 @@ export const jsonLdOrganization = (seo = SEO) => ({
     // 'https://weibo.com/mianshiwang',
     // 'https://www.zhihu.com/people/mianshiwang'
   ].filter(Boolean),
-})
+});
 
 /**
  * 生成 WebPage 结构化数据
@@ -206,7 +206,7 @@ export const jsonLdWebPage = (options = {}) => {
     datePublished,
     dateModified,
     author = SEO.author,
-  } = options
+  } = options;
 
   return {
     '@context': 'https://schema.org',
@@ -228,15 +228,15 @@ export const jsonLdWebPage = (options = {}) => {
         'name': author,
       },
     }),
-  }
-}
+  };
+};
 
 /**
  * 生成 FAQPage 结构化数据
  * 用于常见问题页面
  */
 export const jsonLdFAQPage = (faqs = []) => {
-  if (!faqs.length) return null
+  if (!faqs.length) return null;
 
   return {
     '@context': 'https://schema.org',
@@ -249,15 +249,15 @@ export const jsonLdFAQPage = (faqs = []) => {
         'text': faq.answer,
       },
     })),
-  }
-}
+  };
+};
 
 /**
  * 生成 BreadcrumbList 结构化数据
  * 用于面包屑导航
  */
 export const jsonLdBreadcrumb = (breadcrumbs = []) => {
-  if (!breadcrumbs.length) return null
+  if (!breadcrumbs.length) return null;
 
   return {
     '@context': 'https://schema.org',
@@ -268,8 +268,8 @@ export const jsonLdBreadcrumb = (breadcrumbs = []) => {
       'name': item.name,
       'item': item.url ? absoluteUrl(item.url) : undefined,
     })),
-  }
-}
+  };
+};
 
 /**
  * 生成 SoftwareApplication 结构化数据
@@ -280,7 +280,7 @@ export const jsonLdSoftwareApplication = (options = {}) => {
     name = SEO.siteName,
     description = SEO.defaultDescription,
     offers = [],
-  } = options
+  } = options;
 
   return {
     '@context': 'https://schema.org',
@@ -304,8 +304,8 @@ export const jsonLdSoftwareApplication = (options = {}) => {
           'ratingCount': options.rating.count,
         }
       : undefined,
-  }
-}
+  };
+};
 
 // ==================== Meta 标签生成器 ====================
 
@@ -325,7 +325,7 @@ export const generateMetaTags = (options = {}) => {
     publishTime,
     modifiedTime,
     noIndex = false,
-  } = options
+  } = options;
 
   const metaTags = [
     // 基础 Meta
@@ -405,23 +405,23 @@ export const generateMetaTags = (options = {}) => {
       name: 'copyright',
       content: `Copyright © ${new Date().getFullYear()} ${SEO.siteName}`,
     },
-  ]
+  ];
 
   // 添加发布时间和修改时间（如果提供）
   if (publishTime) {
-    metaTags.push({ property: 'article:published_time', content: publishTime })
+    metaTags.push({ property: 'article:published_time', content: publishTime });
   }
   if (modifiedTime) {
-    metaTags.push({ property: 'article:modified_time', content: modifiedTime })
-    metaTags.push({ property: 'og:updated_time', content: modifiedTime })
+    metaTags.push({ property: 'article:modified_time', content: modifiedTime });
+    metaTags.push({ property: 'og:updated_time', content: modifiedTime });
   }
 
   // 过滤掉空值
   return metaTags.filter((tag) => {
-    const value = tag.content || tag.charset
-    return value && value !== ''
-  })
-}
+    const value = tag.content || tag.charset;
+    return value && value !== '';
+  });
+};
 
 /**
  * 生成 Link 标签配置
@@ -432,7 +432,7 @@ export const generateLinkTags = (options = {}) => {
     prevPage,
     nextPage,
     alternates = [],
-  } = options
+  } = options;
 
   const linkTags = [
     // Canonical URL（规范链接）
@@ -448,14 +448,14 @@ export const generateLinkTags = (options = {}) => {
 
     // RSS (如果有)
     // { rel: 'alternate', type: 'application/rss+xml', title: `${SEO.siteName} RSS Feed`, href: '/rss.xml' },
-  ]
+  ];
 
   // 分页链接
   if (prevPage) {
-    linkTags.push({ rel: 'prev', href: absoluteUrl(prevPage) })
+    linkTags.push({ rel: 'prev', href: absoluteUrl(prevPage) });
   }
   if (nextPage) {
-    linkTags.push({ rel: 'next', href: absoluteUrl(nextPage) })
+    linkTags.push({ rel: 'next', href: absoluteUrl(nextPage) });
   }
 
   // 多语言版本
@@ -465,12 +465,12 @@ export const generateLinkTags = (options = {}) => {
         rel: 'alternate',
         hreflang: alt.lang,
         href: absoluteUrl(alt.url),
-      })
-    })
+      });
+    });
   }
 
-  return linkTags
-}
+  return linkTags;
+};
 
 // ==================== 导出所有配置 ====================
 
@@ -488,4 +488,4 @@ export default {
   jsonLdSoftwareApplication,
   generateMetaTags,
   generateLinkTags,
-}
+};

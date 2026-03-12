@@ -39,7 +39,7 @@
  * ```
  */
 
-import { useHead, useRoute } from '#imports'
+import { useHead, useRoute } from '#imports';
 import {
   SEO,
   PAGE_SEO_CONFIG,
@@ -50,7 +50,7 @@ import {
   generateLinkTags,
   jsonLdBreadcrumb,
   jsonLdWebPage,
-} from '@/constants/seo'
+} from '@/constants/seo';
 
 /**
  * SEO 配置选项类型定义
@@ -77,14 +77,14 @@ import {
  * @param {SEOOptions} options - SEO配置选项
  */
 export const useSEO = (options = {}) => {
-  const route = useRoute()
+  const route = useRoute();
 
   // 自动配置：根据当前路由获取预设的SEO配置
-  let config = { ...options }
+  let config = { ...options };
   if (options.autoConfig !== false) {
-    const routePath = route.path
-    const autoConfig = PAGE_SEO_CONFIG[routePath] || {}
-    config = { ...autoConfig, ...options }
+    const routePath = route.path;
+    const autoConfig = PAGE_SEO_CONFIG[routePath] || {};
+    config = { ...autoConfig, ...options };
   }
 
   // 解构配置
@@ -103,14 +103,14 @@ export const useSEO = (options = {}) => {
     structuredData = [],
     prevPage,
     nextPage,
-  } = config
+  } = config;
 
   // 生成完整标题
-  const fullTitle = rawTitle ? generateTitle(rawTitle, true) : SEO.defaultTitle
+  const fullTitle = rawTitle ? generateTitle(rawTitle, true) : SEO.defaultTitle;
 
   // 生成当前页面URL
-  const currentUrl = url || route.path
-  const absoluteCurrentUrl = absoluteUrl(currentUrl)
+  const currentUrl = url || route.path;
+  const absoluteCurrentUrl = absoluteUrl(currentUrl);
 
   // 生成 Meta 标签
   const metaTags = generateMetaTags({
@@ -124,21 +124,21 @@ export const useSEO = (options = {}) => {
     noIndex,
     publishTime,
     modifiedTime,
-  })
+  });
 
   // 生成 Link 标签
   const linkTags = generateLinkTags({
     canonical: currentUrl,
     prevPage,
     nextPage,
-  })
+  });
 
   // 生成结构化数据
-  const schemas = [...structuredData]
+  const schemas = [...structuredData];
 
   // 如果有面包屑，自动生成面包屑结构化数据
   if (breadcrumbs.length > 0) {
-    schemas.push(jsonLdBreadcrumb(breadcrumbs))
+    schemas.push(jsonLdBreadcrumb(breadcrumbs));
   }
 
   // 自动添加 WebPage 结构化数据
@@ -151,7 +151,7 @@ export const useSEO = (options = {}) => {
       dateModified: modifiedTime,
       author,
     }),
-  )
+  );
 
   // 构建完整的 head 配置
   const headConfig = {
@@ -165,10 +165,10 @@ export const useSEO = (options = {}) => {
       type: 'application/ld+json',
       innerHTML: JSON.stringify(schema),
     })),
-  }
+  };
 
   // 应用 head 配置
-  useHead(headConfig)
+  useHead(headConfig);
 
   // 返回配置信息（供调试或其他用途）
   return {
@@ -176,8 +176,8 @@ export const useSEO = (options = {}) => {
     description: description || SEO.defaultDescription,
     url: absoluteCurrentUrl,
     config: headConfig,
-  }
-}
+  };
+};
 
 /**
  * 简化版 SEO 配置
@@ -188,8 +188,8 @@ export const useSimpleSEO = (title, description, keywords) => {
     title,
     description,
     keywords,
-  })
-}
+  });
+};
 
 /**
  * 文章页面 SEO 配置
@@ -205,7 +205,7 @@ export const useArticleSEO = (options = {}) => {
     modifiedTime,
     image,
     ...rest
-  } = options
+  } = options;
 
   return useSEO({
     title,
@@ -217,8 +217,8 @@ export const useArticleSEO = (options = {}) => {
     modifiedTime,
     image,
     ...rest,
-  })
-}
+  });
+};
 
 /**
  * 列表页面 SEO 配置
@@ -233,17 +233,17 @@ export const useListSEO = (options = {}) => {
     totalPages = 1,
     baseUrl,
     ...rest
-  } = options
+  } = options;
 
   // 如果是分页，在标题中加入页码
-  const pageTitle = page > 1 ? `${title} - 第${page}页` : title
+  const pageTitle = page > 1 ? `${title} - 第${page}页` : title;
 
   // 生成上一页和下一页URL
-  const prevPage = page > 1 && baseUrl ? `${baseUrl}?page=${page - 1}` : null
-  const nextPage = page < totalPages && baseUrl ? `${baseUrl}?page=${page + 1}` : null
+  const prevPage = page > 1 && baseUrl ? `${baseUrl}?page=${page - 1}` : null;
+  const nextPage = page < totalPages && baseUrl ? `${baseUrl}?page=${page + 1}` : null;
 
   // 分页页面（除了第一页）建议不索引，避免重复内容
-  const noIndex = page > 1
+  const noIndex = page > 1;
 
   return useSEO({
     title: pageTitle,
@@ -253,24 +253,24 @@ export const useListSEO = (options = {}) => {
     prevPage,
     nextPage,
     ...rest,
-  })
-}
+  });
+};
 
 /**
  * 获取当前页面的 SEO 信息
  * 用于在组件中读取 SEO 配置
  */
 export const useSEOInfo = () => {
-  const route = useRoute()
-  const routePath = route.path
-  const config = PAGE_SEO_CONFIG[routePath] || {}
+  const route = useRoute();
+  const routePath = route.path;
+  const config = PAGE_SEO_CONFIG[routePath] || {};
 
   return {
     title: config.title || SEO.defaultTitle,
     description: config.description || SEO.defaultDescription,
     keywords: config.keywords || SEO.defaultKeywords,
     url: absoluteUrl(routePath),
-  }
-}
+  };
+};
 
-export default useSEO
+export default useSEO;

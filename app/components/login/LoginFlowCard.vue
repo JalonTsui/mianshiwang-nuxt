@@ -74,7 +74,7 @@ const steps = [
     description: '生成能力雷达、风险点与改进建议，支持导出练习计划。',
     icon: 'i-heroicons-presentation-chart-bar',
   },
-]
+];
 </script>
 
 <style scoped></style>
