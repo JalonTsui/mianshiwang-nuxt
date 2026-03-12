@@ -4,7 +4,8 @@
 	"private": true,
 	"scripts": {
 		"build": "cp .env.production .env && nuxi build",
-		"dev": "cp .env.development .env && nuxi dev",
+		"dev": "nuxi dev",
+		"dev.bak": "cp .env.development .env && nuxi dev",
 		"generate": "nuxt generate",
 		"preview": "nuxt preview",
 		"postinstall": "nuxt prepare"
